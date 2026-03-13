@@ -1,32 +1,41 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
   return (
     <nav
       id="global-navbar"
-      className="fixed left-0 right-0 top-0 z-40 bg-transparent px-6 py-7 md:px-9 md:py-7 opacity-0 pointer-events-none"
+      className="fixed left-0 right-0 top-0 z-50 bg-transparent px-6 py-6 md:px-10 md:py-6 opacity-0 pointer-events-none"
     >
-      <div className="mx-auto flex w-full items-center justify-between">
-        <div className="hidden flex-1 items-center gap-10 text-base font-semibold text-black md:flex">
-          <span className="cursor-pointer hover:underline inline-block">Home</span>
-          <span className="cursor-pointer hover:underline inline-block">Showcase</span>
+      <div className="mx-auto flex w-full items-center justify-between text-[#0a37ff] text-sm md:text-base font-semibold tracking-tight">
+        <div className="flex flex-1 items-center gap-6 md:gap-10">
+          <Link href="#home" className="hover:opacity-70 transition-opacity">
+            Home
+          </Link>
+          <Link href="#showcase" className="hover:opacity-70 transition-opacity">
+            Showcase
+          </Link>
         </div>
 
-        <div className="relative flex-shrink-0 w-[85px] h-[60px] md:w-[110px] md:h-[78px]">
+        <div className="relative flex-shrink-0 w-[110px] h-[34px] md:w-[140px] md:h-[44px]">
           <Image
-            src="/images/logo.svg"
-            alt="Nomad Culinary Studio Logo"
+            src="/logo/wordmark.svg"
+            alt="Nomad Culinary Studio"
             fill
             className="object-contain"
             priority
           />
         </div>
 
-        <div className="hidden flex-1 items-center justify-end gap-10 text-base font-semibold text-black md:flex">
-          <span className="cursor-pointer hover:underline inline-block">Contact</span>
-          <span className="cursor-pointer hover:underline inline-block">About</span>
+        <div className="flex flex-1 items-center justify-end gap-6 md:gap-10">
+          <Link href="#contact" className="hover:opacity-70 transition-opacity">
+            Contact
+          </Link>
+          <Link href="#about" className="hover:opacity-70 transition-opacity">
+            About
+          </Link>
         </div>
       </div>
     </nav>

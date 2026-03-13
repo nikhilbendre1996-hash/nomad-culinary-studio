@@ -1,231 +1,219 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { animationConfig } from "@/config/animation";
-
-gsap.registerPlugin(ScrollTrigger);
-
-import {
-  ChefCircle,
-  ShutterTopLeft,
-  ShutterTopRight,
-  ShutterBottomLeft,
-  ShutterBottomRight,
-  ChefComplete,
-  Wordmark
-} from "@/components/hero-icons";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import Link from "next/link";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
-
-  // Element Refs
-  const lockupScaleRef = useRef<HTMLDivElement>(null);
-  const completeRef = useRef<HTMLDivElement>(null);
-  const markGroupRef = useRef<HTMLDivElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
-  const slideshowRef = useRef<HTMLDivElement>(null);
-  const circleRef = useRef<HTMLImageElement>(null);
-  const tlRef = useRef<SVGSVGElement>(null);
-  const trRef = useRef<SVGSVGElement>(null);
-  const blRef = useRef<SVGSVGElement>(null);
-  const brRef = useRef<SVGSVGElement>(null);
-
-  const isMobile = useMediaQuery(`(max-width: ${animationConfig.mobileBreakpoint - 1}px)`);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const titleContainerRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;
 
-    // Hide navbar initially
-    gsap.set("#mainNavbar", { opacity: 0, pointerEvents: "none", y: -8 });
-
     const ctx = gsap.context(() => {
-      // Calculate responsive scale based on viewport to ensure lockup fits
-      const calculateScale = () => {
-        const baseWidth = 800; // Expected width that accommodates the full lockup when shifted
-        return window.innerWidth < baseWidth ? (window.innerWidth - 40) / baseWidth : 1;
-      };
+      const globalNavbar = document.getElementById("global-navbar");
 
-      gsap.set(lockupScaleRef.current, { scale: calculateScale() });
+      // Setup initial states
+      gsap.set(navRef.current, { opacity: 1, y: 0 });
+      gsap.set(titleRef.current, {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        transformOrigin: "50% 0%",
+      });
+      gsap.set(marqueeRef.current, { opacity: 1, y: 0 });
 
-      // 1. Initial State Setup (Matches Frame 1)
-      // Frame 1 is the perfectly assembled logo in the center.
-      // Since SVG components naturally align when centered, gap is 0.
-      gsap.set([tlRef.current, trRef.current, blRef.current, brRef.current], { x: 0, y: 0, opacity: 1 });
-      gsap.set(circleRef.current, { opacity: 1 });
-      gsap.set(completeRef.current, { opacity: 0 });
+      if (globalNavbar) {
+        gsap.set(globalNavbar, { opacity: 0, y: -10, pointerEvents: "none" });
+      }
 
-      // Wordmark is initially invisible
-      gsap.set(wordmarkRef.current, { opacity: 0 });
-      gsap.set(markGroupRef.current, { x: 0 });
-
-      // Slideshow hidden
-      gsap.set(slideshowRef.current, { opacity: 0 });
-
-      // Main Timeline
+      // The Scroll Sequence
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: "+=120%", // 120vh scroll length
-          scrub: true,
+          end: "+=100%",
+          scrub: 0.9,
           pin: true,
-          invalidateOnRefresh: true,
+        }
+      });
+
+      // Frame 1: Card expands and the wordmark migrates to the header position.
+      tl.to(titleContainerRef.current, {
+        maxWidth: "100%",
+        width: "100%",
+        height: "100vh",
+        maxHeight: "100vh",
+        aspectRatio: "auto",
+        borderRadius: "0px",
+        boxShadow: "none",
+        x: 0,
+        y: 0,
+        duration: 35,
+        ease: "power2.inOut",
+      }, 0)
+        .to(titleContainerRef.current, {
+          margin: 0,
+          duration: 35,
+          ease: "power2.inOut",
+        }, 0)
+        .to(titleRef.current, {
+          scale: 0.6,
+          y: "-32vh",
+          duration: 35,
+          ease: "power2.inOut",
+        }, 0)
+        .to(".chef-icon", {
+          opacity: 0,
+          scale: 0.6,
+          duration: 20,
+          ease: "power2.out",
+        }, 0)
+        .to(marqueeRef.current, {
+          opacity: 0,
+          yPercent: 100,
+          duration: 20,
+          ease: "power2.inOut",
+        }, 8);
+
+      tl.addLabel("heroEnd", 35);
+
+      if (globalNavbar) {
+        tl.to(globalNavbar, {
+          opacity: 1,
+          y: 0,
+          pointerEvents: "auto",
+          duration: 8,
+          ease: "power2.out",
+        }, "heroEnd")
+          .to(navRef.current, {
+            opacity: 0,
+            y: -10,
+            duration: 8,
+            ease: "power2.out",
+          }, "heroEnd")
+          .to(titleRef.current, {
+            opacity: 0,
+            duration: 8,
+            ease: "power2.out",
+          }, "heroEnd");
+      }
+
+      // Background video continues playing, mapped to scroll for subtle parallax
+      gsap.to(videoRef.current, {
+        yPercent: 15, // Subtle parallax
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "+=100%",
+          scrub: true,
         },
       });
 
-      // --- SCROLL PHASE 1: FRAME 1 -> FRAME 2 (EXPAND) ---
-      // Extracted gap from Figma Frame 2 (corners expand by ~17px)
-      const expandGap = 17;
-
-      tl.to(tlRef.current, { x: -expandGap, y: -expandGap, ease: "power1.inOut", duration: 0.3 }, 0);
-      tl.to(trRef.current, { x: expandGap, y: -expandGap, ease: "power1.inOut", duration: 0.3 }, 0);
-      tl.to(blRef.current, { x: -expandGap, y: expandGap, ease: "power1.inOut", duration: 0.3 }, 0);
-      tl.to(brRef.current, { x: expandGap, y: expandGap, ease: "power1.inOut", duration: 0.3 }, 0);
-
-      // --- SCROLL PHASE 2: FRAME 2 -> FRAME 3 (SNAP SHIFT + ASSEMBLE + WORDMARK) ---
-      // Extracted shift from Figma Frame 3 (Logo shifts left by -215px)
-      const shiftX = -215;
-      const shiftStart = 0.35; // Slight pause after expansion
-      const shiftDuration = 0.4;
-
-      // Snap the corners back together (Frame 3 Assembled state)
-      tl.to([tlRef.current, trRef.current, blRef.current, brRef.current], {
-        x: 0,
-        y: 0,
-        ease: "power2.inOut",
-        duration: shiftDuration
-      }, shiftStart);
-
-      // CROSS-FADE to Master Asset at point of convergence for perfect crispness
-      tl.to([tlRef.current, trRef.current, blRef.current, brRef.current, circleRef.current], {
-        opacity: 0,
-        duration: 0.05,
-        ease: "none"
-      }, shiftStart + shiftDuration - 0.05);
-
-      tl.to(completeRef.current, {
-        opacity: 1,
-        duration: 0.05,
-        ease: "none"
-      }, shiftStart + shiftDuration - 0.05);
-
-      // Shift the entire lockup left
-      tl.to(markGroupRef.current, {
-        x: shiftX,
-        ease: "power2.inOut",
-        duration: shiftDuration
-      }, shiftStart);
-
-      // Reveal the wordmark seamlessly
-      tl.to(wordmarkRef.current, {
-        opacity: 1,
-        ease: "power2.inOut",
-        duration: shiftDuration
-      }, shiftStart);
-
-      // --- SCROLL PHASE 3: SLIDESHOW FADE IN ---
-      const fadeStart = shiftStart + shiftDuration;
-      const fadeDuration = 0.25;
-
-      tl.to(slideshowRef.current, {
-        opacity: 1,
-        ease: "none",
-        duration: fadeDuration
-      }, fadeStart);
-
-      // Reveal navbar at the very end
-      tl.to("#mainNavbar", {
-        opacity: 1,
-        y: 0,
-        pointerEvents: "auto",
-        duration: 0.1
-      }, fadeStart + fadeDuration - 0.1);
-
     }, containerRef);
 
-    // Re-calculate scale on window resize
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
+    // Re-calculate ScrollTrigger on resize to ensure smoothness
+    const handleResize = () => ScrollTrigger.refresh();
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
-  }, [isMobile]);
+  }, []);
 
   return (
-    <section ref={containerRef} className="hero-build relative h-screen w-full overflow-hidden bg-[#000000] text-white">
-
-      {/* Slideshow Container (Phase 3) */}
-      <div
-        ref={slideshowRef}
-        className="absolute inset-0 z-0 pointer-events-none"
+    <section 
+      ref={containerRef} 
+      id="home"
+      className="hero-container relative h-screen w-full overflow-hidden bg-[#e8e9e8] font-sans flex items-center justify-center scroll-mt-24"
+    >
+      {/* Background Video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/hero/frame1.svg"
+        className="hero-video absolute top-0 left-0 w-full h-[115%] object-cover opacity-50"
+        style={{ zIndex: 0 }}
       >
-        <div className="absolute inset-0 bg-black/60 z-10 mix-blend-multiply" />
-        {/* Placeholder for Slideshow image */}
-        <div className="absolute inset-0 bg-neutral-900" />
-      </div>
+        <source src="/videos/hero-background.mp4" type="video/mp4" />
+      </video>
 
-      {/* Main Assembly Wrapper - Centered and Scale-Responsive */}
-      <div className="absolute left-1/2 top-1/2 z-20 flex items-center justify-center">
-
-        {/* Scaling Context */}
-        <div ref={lockupScaleRef} className="absolute flex items-center justify-center">
-
-          {/* The Mark Group that shifts left in Phase 2 */}
-          <div ref={markGroupRef} className="absolute flex items-center justify-center">
-
-            {/* Wordmark (Phase 2 reveal) - Positioned 76px from center exactly as Frame 3 */}
-            <div
-              ref={wordmarkRef}
-              className="absolute origin-left flex items-center z-10"
-              style={{ left: '76px', width: '406px', height: '122px' }}
-            >
-              <Wordmark className="w-full h-full object-contain" />
-            </div>
-
-            {/* Master Asset (The "Ground Truth" final state) */}
-            <div ref={completeRef} className="absolute z-40 w-32 h-32 opacity-0 pointer-events-none">
-              <ChefComplete className="w-full h-full object-contain" />
-            </div>
-
-            {/* Individual Components (Used only for Phase 1/2 assembly) */}
-            {/* Static Center Circle */}
-            <ChefCircle
-              ref={circleRef}
-              className="absolute z-30 w-16 h-16 object-contain"
-            />
-
-            {/* 4 Corner Shutters */}
-            <ShutterTopLeft
-              ref={tlRef}
-              className="absolute z-20 w-28 h-28 object-contain"
-            />
-            <ShutterTopRight
-              ref={trRef}
-              className="absolute z-20 w-28 h-28 object-contain"
-            />
-            <ShutterBottomLeft
-              ref={blRef}
-              className="absolute z-20 w-28 h-28 object-contain"
-            />
-            <ShutterBottomRight
-              ref={brRef}
-              className="absolute z-20 w-28 h-28 object-contain"
-            />
-
+      {/* Main Content Box - Constrained box that expands on scroll */}
+      <div 
+        ref={titleContainerRef}
+        className="relative z-10 w-full max-w-6xl aspect-[2/1] max-h-[80vh] bg-black flex flex-col justify-between overflow-hidden shadow-2xl rounded-[28px] m-4 md:m-12"
+      >
+        {/* Navigation bar at top (Split into left and right targets) */}
+        <nav 
+          ref={navRef} 
+          className="w-full flex justify-between items-center py-7 px-10 text-[#0a37ff] font-semibold text-sm tracking-tight relative z-20"
+        >
+          {/* Left Nav Group */}
+          <div className="nav-left flex gap-8 whitespace-nowrap">
+            <Link href="#home" className="hover:opacity-70 transition-opacity">Home</Link>
+            <Link href="#showcase" className="hover:opacity-70 transition-opacity">Showcase</Link>
           </div>
+          
+          {/* Right Nav Group */}
+          <div className="nav-right flex gap-8 whitespace-nowrap">
+            <Link href="#contact" className="hover:opacity-70 transition-opacity">Contact</Link>
+            <Link href="#about" className="hover:opacity-70 transition-opacity">About</Link>
+          </div>
+        </nav>
 
+        {/* Center Content - NKD CITY Logos */}
+        <div className="flex-1 flex items-center justify-center w-full px-6 pb-12">
+           <div ref={titleRef} className="flex flex-col items-center justify-center gap-6 will-change-transform">
+             {/* Logo Mark */}
+             <img 
+               src="/logo/chefcomplete.svg" 
+               alt="Chef Logo" 
+               className="chef-icon w-24 h-24 md:w-32 md:h-32 object-contain" 
+             />
+             {/* Wordmark */}
+             <img 
+               src="/logo/wordmark.svg" 
+               alt="NKD CITY" 
+               className="h-12 md:h-20 object-contain w-full max-w-[400px]" 
+             />
+           </div>
         </div>
 
+        {/* Bottom Scroll Indicator Bar */}
+        <div ref={marqueeRef} className="w-full bg-[#0a37ff] text-white flex justify-center py-1.5 overflow-hidden">
+          <div className="flex gap-2 text-[10px] uppercase whitespace-nowrap px-4 w-full opacity-90">
+            <div className="inline-block animate-[scrollMarquee_20s_linear_infinite]">
+              {Array.from({ length: 40 }).map((_, i) => (
+                <span key={i}>scroll down - </span>
+              ))}
+            </div>
+            <div className="inline-block animate-[scrollMarquee_20s_linear_infinite]" aria-hidden="true">
+              {Array.from({ length: 40 }).map((_, i) => (
+                <span key={i}>scroll down - </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
+      {/* Global styles for the marquee */}
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes scrollMarquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-100%); }
+        }
+      `}} />
     </section>
   );
 }
-
