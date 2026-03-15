@@ -10,6 +10,8 @@ export default function Hero() {
   const titleContainerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const leftSpacerRef = useRef<HTMLDivElement>(null);
+  const rightSpacerRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -29,7 +31,7 @@ export default function Hero() {
       gsap.set(marqueeRef.current, { opacity: 1, y: 0 });
 
       if (globalNavbar) {
-        gsap.set(globalNavbar, { opacity: 0, y: -10, pointerEvents: "none" });
+        gsap.set(globalNavbar, { opacity: 0, pointerEvents: "none" });
       }
 
       // The Scroll Sequence
@@ -74,6 +76,12 @@ export default function Hero() {
           duration: 20,
           ease: "power2.out",
         }, 0)
+        .to([leftSpacerRef.current, rightSpacerRef.current], {
+          flexGrow: 0,
+          width: window.innerWidth >= 768 ? "2.5rem" : "1.5rem",
+          duration: 35,
+          ease: "power2.inOut",
+        }, 0)
         .to(marqueeRef.current, {
           opacity: 0,
           yPercent: 100,
@@ -86,14 +94,12 @@ export default function Hero() {
       if (globalNavbar) {
         tl.to(globalNavbar, {
           opacity: 1,
-          y: 0,
           pointerEvents: "auto",
           duration: 8,
           ease: "power2.out",
         }, "heroEnd")
           .to(navRef.current, {
             opacity: 0,
-            y: -10,
             duration: 8,
             ease: "power2.out",
           }, "heroEnd")
@@ -143,7 +149,7 @@ export default function Hero() {
         playsInline
         preload="metadata"
         poster="/images/hero/frame1.svg"
-        className="hero-video absolute top-0 left-0 w-full h-[115%] object-cover opacity-50"
+        className="hero-video absolute top-0 left-0 w-full h-[115%] object-cover"
         style={{ zIndex: 0 }}
       >
         <source src="/videos/hero-background.mp4" type="video/mp4" />
@@ -152,23 +158,28 @@ export default function Hero() {
       {/* Main Content Box - Constrained box that expands on scroll */}
       <div 
         ref={titleContainerRef}
-        className="relative z-10 w-full max-w-6xl aspect-[2/1] max-h-[80vh] bg-black flex flex-col justify-between overflow-hidden shadow-2xl rounded-[28px] m-4 md:m-12"
+        className="relative z-10 w-full max-w-6xl aspect-[2/1] max-h-[80vh] bg-black flex flex-col justify-between overflow-hidden shadow-2xl rounded-none m-4 md:m-12"
       >
-        {/* Navigation bar at top (Split into left and right targets) */}
+        {/* Navigation bar at top (Mirrors global nav layout) */}
         <nav 
           ref={navRef} 
-          className="w-full flex justify-between items-center py-7 px-10 text-[#0a37ff] font-semibold text-sm tracking-tight relative z-20"
+          className="w-full flex items-center justify-between px-6 py-6 md:px-10 md:py-6 text-white text-sm md:text-base font-semibold tracking-tight relative z-20"
         >
           {/* Left Nav Group */}
-          <div className="nav-left flex gap-8 whitespace-nowrap">
-            <Link href="#home" className="hover:opacity-70 transition-opacity">Home</Link>
-            <Link href="#showcase" className="hover:opacity-70 transition-opacity">Showcase</Link>
+          <div className="flex flex-1 items-center">
+            <Link href="#home" className="hover:text-red-600 transition-colors">Home</Link>
+            <div ref={leftSpacerRef} className="flex-grow"></div>
+            <Link href="#showcase" className="hover:text-red-600 transition-colors">Showcase</Link>
           </div>
           
+          {/* Center Invisible spacer matching wordmark width to keep symmetry */}
+          <div className="relative flex-shrink-0 w-[110px] h-[34px] md:w-[140px] md:h-[44px] pointer-events-none opacity-0"></div>
+
           {/* Right Nav Group */}
-          <div className="nav-right flex gap-8 whitespace-nowrap">
-            <Link href="#contact" className="hover:opacity-70 transition-opacity">Contact</Link>
-            <Link href="#about" className="hover:opacity-70 transition-opacity">About</Link>
+          <div className="flex flex-1 items-center justify-end">
+            <Link href="#contact" className="hover:text-red-600 transition-colors">Contact</Link>
+            <div ref={rightSpacerRef} className="flex-grow"></div>
+            <Link href="#about" className="hover:text-red-600 transition-colors">About</Link>
           </div>
         </nav>
 
@@ -191,7 +202,7 @@ export default function Hero() {
         </div>
 
         {/* Bottom Scroll Indicator Bar */}
-        <div ref={marqueeRef} className="w-full bg-[#0a37ff] text-white flex justify-center py-1.5 overflow-hidden">
+        <div ref={marqueeRef} className="w-full bg-neutral-800 text-white flex justify-center py-1.5 overflow-hidden">
           <div className="flex gap-2 text-[10px] uppercase whitespace-nowrap px-4 w-full opacity-90">
             <div className="inline-block animate-[scrollMarquee_20s_linear_infinite]">
               {Array.from({ length: 40 }).map((_, i) => (

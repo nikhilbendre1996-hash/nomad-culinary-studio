@@ -9,12 +9,12 @@ export default function Navbar() {
       id="global-navbar"
       className="fixed left-0 right-0 top-0 z-50 bg-transparent px-6 py-6 md:px-10 md:py-6 opacity-0 pointer-events-none"
     >
-      <div className="mx-auto flex w-full items-center justify-between text-[#0a37ff] text-sm md:text-base font-semibold tracking-tight">
+      <div className="mx-auto flex w-full items-center justify-between text-white text-sm md:text-base font-semibold tracking-tight">
         <div className="flex flex-1 items-center gap-6 md:gap-10">
-          <Link href="#home" className="hover:opacity-70 transition-opacity">
+          <Link href="#home" className="hover:text-red-600 transition-colors">
             Home
           </Link>
-          <Link href="#showcase" className="hover:opacity-70 transition-opacity">
+          <Link href="#showcase" className="hover:text-red-600 transition-colors">
             Showcase
           </Link>
         </div>
@@ -30,10 +30,10 @@ export default function Navbar() {
         </div>
 
         <div className="flex flex-1 items-center justify-end gap-6 md:gap-10">
-          <Link href="#contact" className="hover:opacity-70 transition-opacity">
+          <Link href="#contact" className="hover:text-red-600 transition-colors">
             Contact
           </Link>
-          <Link href="#about" className="hover:opacity-70 transition-opacity">
+          <Link href="#about" className="hover:text-red-600 transition-colors">
             About
           </Link>
         </div>
