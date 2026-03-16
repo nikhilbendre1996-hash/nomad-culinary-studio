@@ -9,7 +9,7 @@ export default function Navbar() {
       id="global-navbar"
       className="fixed left-0 right-0 top-0 z-50 bg-transparent px-6 py-6 md:px-10 md:py-6 opacity-0 pointer-events-none"
     >
-      <div className="mx-auto flex w-full items-center justify-between text-white text-sm md:text-base font-semibold tracking-tight">
+      <div className="mx-auto flex w-full items-center justify-between text-black text-sm md:text-base font-semibold tracking-tight">
         <div className="flex flex-1 items-center gap-6 md:gap-10">
           <Link href="#home" className="hover:text-red-600 transition-colors">
             Home
@@ -24,7 +24,7 @@ export default function Navbar() {
             src="/logo/wordmark.svg"
             alt="Nomad Culinary Studio"
             fill
-            className="object-contain"
+            className="object-contain invert"
             priority
           />
         </div>

@@ -11,6 +11,7 @@ export default function Hero() {
   const titleRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const leftSpacerRef = useRef<HTMLDivElement>(null);
+  const centerSpacerRef = useRef<HTMLDivElement>(null);
   const rightSpacerRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
 
@@ -21,7 +22,8 @@ export default function Hero() {
       const globalNavbar = document.getElementById("global-navbar");
 
       // Setup initial states
-      gsap.set(navRef.current, { opacity: 1, y: 0 });
+      gsap.set(videoRef.current, { scale: 1, yPercent: 0 });
+      gsap.set(navRef.current, { opacity: 1, y: 0, color: "#ffffff" });
       gsap.set(titleRef.current, {
         opacity: 1,
         scale: 1,
@@ -47,26 +49,27 @@ export default function Hero() {
 
       // Frame 1: Card expands and the wordmark migrates to the header position.
       tl.to(titleContainerRef.current, {
-        maxWidth: "100%",
         width: "100%",
         height: "100vh",
-        maxHeight: "100vh",
-        aspectRatio: "auto",
+        backgroundColor: "#f7f7f7",
         borderRadius: "0px",
         boxShadow: "none",
-        x: 0,
-        y: 0,
         duration: 35,
         ease: "power2.inOut",
       }, 0)
-        .to(titleContainerRef.current, {
-          margin: 0,
+        .to(navRef.current, {
+          color: "#000000",
+          duration: 35,
+          ease: "power2.inOut",
+        }, 0)
+        .to(".wordmark-logo", {
+          filter: "invert(1)",
           duration: 35,
           ease: "power2.inOut",
         }, 0)
         .to(titleRef.current, {
-          scale: 0.6,
-          y: "-32vh",
+          scale: () => window.innerWidth >= 768 ? (140 / 400) : (110 / 200),
+          y: () => -(window.innerHeight / 2 - 46),
           duration: 35,
           ease: "power2.inOut",
         }, 0)
@@ -76,15 +79,15 @@ export default function Hero() {
           duration: 20,
           ease: "power2.out",
         }, 0)
-        .to([leftSpacerRef.current, rightSpacerRef.current], {
-          flexGrow: 0,
-          width: window.innerWidth >= 768 ? "2.5rem" : "1.5rem",
-          duration: 35,
-          ease: "power2.inOut",
-        }, 0)
+        .to(".hero-text-content", {
+          opacity: 1,
+          y: 0,
+          duration: 15,
+          stagger: 0.2,
+          ease: "power2.out",
+        }, 20)
         .to(marqueeRef.current, {
           opacity: 0,
-          yPercent: 100,
           duration: 20,
           ease: "power2.inOut",
         }, 8);
@@ -112,7 +115,8 @@ export default function Hero() {
 
       // Background video continues playing, mapped to scroll for subtle parallax
       gsap.to(videoRef.current, {
-        yPercent: 15, // Subtle parallax
+        scale: 1.05,
+        yPercent: 5, // Subtle parallax
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
@@ -158,17 +162,16 @@ export default function Hero() {
       {/* Main Content Box - Constrained box that expands on scroll */}
       <div 
         ref={titleContainerRef}
-        className="relative z-10 w-full max-w-6xl aspect-[2/1] max-h-[80vh] bg-black flex flex-col justify-between overflow-hidden shadow-2xl rounded-none m-4 md:m-12"
+        className="relative z-10 w-[60vw] h-[65vh] bg-black flex flex-col justify-between overflow-hidden shadow-2xl rounded-none"
       >
-        {/* Navigation bar at top (Mirrors global nav layout) */}
+        {/* Navigation bar at top (Identical to global nav layout) */}
         <nav 
           ref={navRef} 
           className="w-full flex items-center justify-between px-6 py-6 md:px-10 md:py-6 text-white text-sm md:text-base font-semibold tracking-tight relative z-20"
         >
           {/* Left Nav Group */}
-          <div className="flex flex-1 items-center">
+          <div className="flex flex-1 items-center gap-6 md:gap-10">
             <Link href="#home" className="hover:text-red-600 transition-colors">Home</Link>
-            <div ref={leftSpacerRef} className="flex-grow"></div>
             <Link href="#showcase" className="hover:text-red-600 transition-colors">Showcase</Link>
           </div>
           
@@ -176,16 +179,15 @@ export default function Hero() {
           <div className="relative flex-shrink-0 w-[110px] h-[34px] md:w-[140px] md:h-[44px] pointer-events-none opacity-0"></div>
 
           {/* Right Nav Group */}
-          <div className="flex flex-1 items-center justify-end">
+          <div className="flex flex-1 items-center justify-end gap-6 md:gap-10">
             <Link href="#contact" className="hover:text-red-600 transition-colors">Contact</Link>
-            <div ref={rightSpacerRef} className="flex-grow"></div>
             <Link href="#about" className="hover:text-red-600 transition-colors">About</Link>
           </div>
         </nav>
 
         {/* Center Content - NKD CITY Logos */}
-        <div className="flex-1 flex items-center justify-center w-full px-6 pb-12">
-           <div ref={titleRef} className="flex flex-col items-center justify-center gap-6 will-change-transform">
+        <div className="flex-1 flex flex-col items-center justify-center w-full px-6 pb-12 relative overflow-hidden">
+           <div ref={titleRef} className="flex flex-col items-center justify-center gap-6 will-change-transform z-20">
              {/* Logo Mark */}
              <img 
                src="/logo/chefcomplete.svg" 
@@ -195,23 +197,33 @@ export default function Hero() {
              {/* Wordmark */}
              <img 
                src="/logo/wordmark.svg" 
-               alt="NKD CITY" 
-               className="h-12 md:h-20 object-contain w-full max-w-[400px]" 
+               alt="Nomad Culinary Studio" 
+               className="wordmark-logo h-12 md:h-20 object-contain w-full max-w-[400px]" 
              />
+           </div>
+
+           {/* Hero Copy (Revealed during scroll) */}
+           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-16 md:mt-24 z-10 px-6">
+             <h1 className="hero-text-content opacity-0 translate-y-8 text-4xl md:text-6xl lg:text-7xl font-bold text-black tracking-tight text-center max-w-4xl leading-[1.1]">
+               We are Nomad <br/> Culinary Studio.
+             </h1>
+             <p className="hero-text-content opacity-0 translate-y-8 mt-6 text-sm md:text-lg text-black/70 max-w-2xl text-center font-medium">
+               A new kind of culinary experience designed for the modern palate. We blend tradition with radical innovation to craft unforgettable moments.
+             </p>
            </div>
         </div>
 
         {/* Bottom Scroll Indicator Bar */}
-        <div ref={marqueeRef} className="w-full bg-neutral-800 text-white flex justify-center py-1.5 overflow-hidden">
-          <div className="flex gap-2 text-[10px] uppercase whitespace-nowrap px-4 w-full opacity-90">
-            <div className="inline-block animate-[scrollMarquee_20s_linear_infinite]">
+        <div ref={marqueeRef} className="w-full flex justify-center py-4 overflow-hidden absolute bottom-0 left-0">
+          <div className="flex gap-2 text-[10px] tracking-[0.3em] font-medium text-white/40 uppercase whitespace-nowrap px-4 w-full opacity-90">
+            <div className="inline-block animate-[scrollMarquee_30s_linear_infinite]">
               {Array.from({ length: 40 }).map((_, i) => (
-                <span key={i}>scroll down - </span>
+                <span key={i}>scroll to explore &nbsp;&nbsp;&nbsp;</span>
               ))}
             </div>
-            <div className="inline-block animate-[scrollMarquee_20s_linear_infinite]" aria-hidden="true">
+            <div className="inline-block animate-[scrollMarquee_30s_linear_infinite]" aria-hidden="true">
               {Array.from({ length: 40 }).map((_, i) => (
-                <span key={i}>scroll down - </span>
+                <span key={i}>scroll to explore &nbsp;&nbsp;&nbsp;</span>
               ))}
             </div>
           </div>
