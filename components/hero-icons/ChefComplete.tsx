@@ -2,7 +2,7 @@ import React, { forwardRef } from "react";
 
 const ChefComplete = forwardRef<HTMLImageElement, React.ImgHTMLAttributes<HTMLImageElement>>((props, ref) => {
     return (
-        <img src="/logo/chefcomplete.svg" alt="Chef Complete" draggable={false} {...props} ref={ref} />
+        <img src="/logo/chef_with_shutter.png" alt="Chef Complete" draggable={false} {...props} ref={ref} />
     );
 });
 

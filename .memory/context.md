@@ -6,20 +6,24 @@
 ## Project Soul
 
 **What is this project?**
-<!-- Describe the project's purpose, tech stack, and key goals here -->
+Nomad Culinary Studio is a premium chef-founded food content studio website. Built with Next.js, GSAP, and Framer Motion, it focuses on high-end, Awwwards-level visual storytelling and culinary authority.
 
 **Key Principles:**
-<!-- List the non-negotiable rules for this codebase -->
+- **Premium Aesthetics**: Every interaction must feel high-end (smooth animations, curated typography).
+- **Culinary Precision**: The design should reflect the discipline of a professional kitchen.
+- **Performance First**: Optimized assets and smooth 60fps animations.
 
 ## Key Decisions
 
-<!-- Log architectural decisions, tech choices, and important trade-offs -->
+- **GSAP for Complex Orchestration**: Used for the multi-stage Hero expansion and parallax sections.
+- **Stacking Context Management**: Explicit use of `z-index` and `relative` positioning on section wrappers to prevent video bleed and sub-pixel gaps.
+- **Chef-Founded Branding**: Priority use of `chef_with_shutter.png` for dark-on-light branding moments.
 
 ## Wall of Shame
 
 > ⚠️ These are mistakes that have been made. NEVER repeat them.
 
-<!-- Entries are added via: project-memory log --mistake "description" -->
+- **The Ghost in the Seam**: Neglecting explicit stacking contexts between pinned GSAP sections. This causes background videos to bleed through 1px rendering gaps at section joints. **FIX**: Use `relative z-10` and `-mt-[1px]` on following sections to "seal" the transition.
 
 ## Active Tasks
 
@@ -27,7 +31,9 @@
 
 ## Completed Tasks
 
-<!-- Move items here from Active Tasks when done -->
+- **Logo Refinement**: Updated Hero and `ChefComplete` icons to `chef_with_shutter.png` for better contrast on white backgrounds.
+- **Video Bleed Fix**: Implemented stacking context and overlap logic in `Hero`, `Slideshow`, and `WhyNomad`.
+- **Hero Animation Optimization**: Refined timing for color transitions and logo scaling.
 
 ## History
 

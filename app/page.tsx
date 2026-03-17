@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 
 const Hero = dynamic(() => import("@/components/sections/Hero"), { ssr: false });
 const Slideshow = dynamic(() => import("@/components/sections/Slideshow"), { ssr: false });
+const WhyNomad = dynamic(() => import("@/components/sections/WhyNomad"), { ssr: false });
+const Footer = dynamic(() => import("@/components/sections/Footer"), { ssr: false });
 
 export default function Home() {
   return (
@@ -13,6 +15,7 @@ export default function Home() {
       <main>
         <Hero />
         <Slideshow />
+        <WhyNomad />
         <section
           id="contact"
           className="min-h-screen bg-black flex items-center justify-center scroll-mt-24"
@@ -41,6 +44,7 @@ export default function Home() {
             </p>
           </div>
         </section>
+        <Footer />
       </main>
     </>
   );
