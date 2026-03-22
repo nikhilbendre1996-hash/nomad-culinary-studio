@@ -39,4 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.memory/state.json
+# local logs
+*.log
+lint_output.txt
+.memory/
