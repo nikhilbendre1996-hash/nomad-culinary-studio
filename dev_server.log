@@ -1,4 +1,20 @@
 
 > nomad-culinary-studio@0.1.0 dev
-> next dev -p 3000
+> next dev
 
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.11:3000
+- Environments: .env.local
+
+✓ Starting...
+Creating turbopack project {
+  dir: 'D:\\clients\\Nomad Culnary Studio\\nomad-culinary-studio',
+  testMode: true
+}
+✓ Ready in 2.2s
+○ Compiling / ...
+ GET / 200 in 4.7s (compile: 4.3s, render: 426ms)
+ GET / 200 in 359ms (compile: 94ms, render: 265ms)
+ GET / 200 in 81ms (compile: 7ms, render: 74ms)
+[?25h

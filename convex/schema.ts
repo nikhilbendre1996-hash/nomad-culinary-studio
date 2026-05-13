@@ -1,0 +1,19 @@
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  campaigns: defineTable({
+    title: v.string(),
+    order: v.number(),
+    isActive: v.boolean(),
+  }),
+  frames: defineTable({
+    campaignId: v.id("campaigns"),
+    title: v.string(),
+    category: v.string(),
+    format: v.string(),
+    note: v.string(),
+    imageId: v.id("_storage"),
+    order: v.number(),
+  }).index("by_campaign", ["campaignId"]),
+});

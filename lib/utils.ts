@@ -8,8 +8,7 @@ export function clamp(value: number, min: number, max: number) {
 
 export function isMobile(userAgent?: string) {
   const source =
-    userAgent ??
-    (typeof navigator !== "undefined" ? navigator.userAgent : "");
+    userAgent ?? (typeof navigator !== "undefined" ? navigator.userAgent : "");
 
   return /Mobi|Android|iPhone|iPad|iPod/i.test(source);
 }

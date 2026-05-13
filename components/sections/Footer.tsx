@@ -4,12 +4,12 @@ import Link from "next/link";
 
 const primaryLinks = [
   [
-    { href: "#home", label: "Home" },
-    { href: "#showcase", label: "Studio" },
+    { href: "/#home", label: "Home" },
+    { href: "/showcase", label: "Showcase" },
   ],
   [
-    { href: "#about", label: "About" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#about", label: "About" },
+    { href: "/#contact", label: "Contact" },
   ],
 ];
 
@@ -34,7 +34,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          <Link href="#contact" className="footer-contact-link">
+          <Link href="/#contact" className="footer-contact-link" data-cursor="open" data-cursor-text="Let's Talk">
             <span className="footer-contact-copy">Get in touch</span>
             <span className="footer-contact-arrow" aria-hidden="true">
               →
@@ -49,7 +49,11 @@ export default function Footer() {
           {primaryLinks.map((column, index) => (
             <div key={index} className="footer-nav-col">
               {column.map((item) => (
-                <Link key={item.href} href={item.href} className="footer-nav-link">
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="footer-nav-link"
+                >
                   {item.label}
                 </Link>
               ))}
@@ -131,7 +135,11 @@ export default function Footer() {
 
         .footer-cta-band {
           background:
-            radial-gradient(circle at top right, rgba(153, 27, 31, 0.07), transparent 32%),
+            radial-gradient(
+              circle at top right,
+              rgba(153, 27, 31, 0.07),
+              transparent 32%
+            ),
             var(--footer-paper);
           border-top: 1px solid rgba(18, 17, 17, 0.08);
         }
@@ -166,8 +174,11 @@ export default function Footer() {
           display: inline-flex;
           align-items: center;
           padding: 0.1em 0.17em 0.15em;
-          background:
-            linear-gradient(135deg, var(--footer-accent) 0%, #b51f25 100%);
+          background: linear-gradient(
+            135deg,
+            var(--footer-accent) 0%,
+            #b51f25 100%
+          );
           color: var(--footer-paper);
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -224,7 +235,11 @@ export default function Footer() {
 
         .footer-dark {
           background:
-            radial-gradient(circle at top center, rgba(153, 27, 31, 0.1), transparent 34%),
+            radial-gradient(
+              circle at top center,
+              rgba(153, 27, 31, 0.1),
+              transparent 34%
+            ),
             var(--footer-void);
           color: var(--footer-cream);
         }
@@ -259,7 +274,9 @@ export default function Footer() {
           font-weight: 700;
           letter-spacing: -0.05em;
           line-height: 0.92;
-          transition: color 0.3s ease, transform 0.3s ease;
+          transition:
+            color 0.3s ease,
+            transform 0.3s ease;
         }
 
         .footer-nav-link:hover {
@@ -310,8 +327,12 @@ export default function Footer() {
           min-width: 0;
           height: clamp(84px, 10vw, 160px);
           overflow: hidden;
-          background:
-            linear-gradient(135deg, #b71f26 0%, var(--footer-accent) 38%, var(--footer-accent-deep) 100%);
+          background: linear-gradient(
+            135deg,
+            #b71f26 0%,
+            var(--footer-accent) 38%,
+            var(--footer-accent-deep) 100%
+          );
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.14),
             inset 0 -1px 0 rgba(0, 0, 0, 0.28),
@@ -322,14 +343,13 @@ export default function Footer() {
           content: "";
           position: absolute;
           inset: 0;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(255, 255, 255, 0.02) 0%,
-              rgba(255, 255, 255, 0.08) 25%,
-              rgba(255, 255, 255, 0.02) 52%,
-              rgba(0, 0, 0, 0.14) 100%
-            );
+          background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.02) 0%,
+            rgba(255, 255, 255, 0.08) 25%,
+            rgba(255, 255, 255, 0.02) 52%,
+            rgba(0, 0, 0, 0.14) 100%
+          );
         }
 
         .footer-signature-rail::after {

@@ -1,0 +1,384 @@
+"use client";
+
+import Navbar from "@/components/layout/Navbar";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ServiceImage = ({ images, alt }: { images: string[], alt: string }) => {
+  const [index, setIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval>;
+    if (isHovered && images.length > 1) {
+      interval = setInterval(() => {
+        setIndex((prev) => (prev + 1) % images.length);
+      }, 1000); // Cycle every 1 second
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isHovered, images.length]);
+
+  return (
+    <div 
+      className="relative w-full h-full overflow-hidden"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setIndex(0);
+      }}
+    >
+      {images.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt={alt}
+          fill
+          className={`object-cover transition-opacity duration-1000 ${
+            i === index ? "opacity-100 scale-105" : "opacity-0 scale-100"
+          }`}
+          priority={i === 0}
+        />
+      ))}
+      {/* Overlay indicator */}
+      <div className={`absolute bottom-6 right-6 transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
+        <div className="flex gap-1.5">
+          {images.map((_, i) => (
+            <div 
+              key={i} 
+              className={`w-1.5 h-1.5 rounded-full border border-white/50 transition-all duration-300 ${
+                i === index ? 'bg-white scale-110' : 'bg-transparent'
+              }`} 
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default function StudioPage() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
+
+  const eComImages = [
+    "/images/e-com/optimized/DSC03113-Edit 1x1.webp",
+    "/images/e-com/optimized/DSC03333-Edit (2).webp",
+    "/images/e-com/optimized/NCS06653.webp",
+    "/images/e-com/optimized/_NCS4225-Edit-2.webp",
+    "/images/e-com/optimized/_NCS6025.webp",
+  ];
+
+  const productImages = [
+    "/images/product photography/optimized/DSC03756-Edit Golden Cap.webp",
+    "/images/product photography/optimized/DSC04873.webp",
+    "/images/product photography/optimized/NCS07384-2.webp",
+    "/images/product photography/optimized/_NCS5393.webp",
+    "/images/product photography/optimized/_NCS5910.webp",
+  ];
+
+  const restaurantImages = [
+    "/images/resturant content/optimized/DSC04099.webp",
+    "/images/resturant content/optimized/DSC04121.webp",
+    "/images/resturant content/optimized/NCS08974.webp",
+    "/images/resturant content/optimized/NCS09002.webp",
+    "/images/resturant content/optimized/DSC04132.webp",
+  ];
+
+  useEffect(() => {
+    if (!containerRef.current || !overlayRef.current || !servicesRef.current) return;
+
+    // Darken the background hero image as we scroll down instead of moving it
+    ScrollTrigger.create({
+      trigger: containerRef.current,
+      start: "top top",
+      end: "bottom top",
+      animation: gsap.to(overlayRef.current, {
+        opacity: 0.8,
+        ease: "none",
+      }),
+      scrub: true,
+    });
+
+    // Word reveal animation for philosophy section
+    const revealWords = gsap.utils.toArray(".reveal-word");
+    gsap.fromTo(revealWords, 
+      { 
+        opacity: 0, 
+        filter: "blur(15px)",
+        y: 10
+      },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        y: 0,
+        stagger: 0.3,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".philosophy-section",
+          start: "top top",
+          end: "+=150%",
+          scrub: true,
+          pin: true,
+          anticipatePin: 1
+        }
+      }
+    );
+
+    // Minimal fade-up wow factor for service items
+    const serviceItems = gsap.utils.toArray<HTMLElement>(".service-item");
+    serviceItems.forEach((item) => {
+      gsap.fromTo(item, 
+        { opacity: 0, y: 50 }, 
+        { 
+          opacity: 1, 
+          y: 0, 
+          duration: 1, 
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 80%",
+            toggleActions: "play none none none"
+          }
+        }
+      );
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, []);
+
+  return (
+    <>
+      <Navbar />
+      <main className="bg-black text-white selection:bg-white selection:text-black font-sans relative">
+        {/* Exact Showcase Guiding Lines Overlay (Global Camera Grid) */}
+        <div className="fixed inset-0 pointer-events-none z-[100]">
+          <div
+            className="absolute inset-0"
+            style={{
+              opacity: 0.52,
+              background: `repeating-linear-gradient(
+                90deg,
+                rgba(245, 236, 227, 0.12) 0,
+                rgba(245, 236, 227, 0.12) 1px,
+                transparent 1px,
+                transparent 36px
+              )`,
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              opacity: 0.34,
+              background: `repeating-linear-gradient(
+                180deg,
+                rgba(245, 236, 227, 0.1) 0,
+                rgba(245, 236, 227, 0.1) 1px,
+                transparent 1px,
+                transparent 208px
+              )`,
+            }}
+          />
+        </div>
+
+        {/* Sticky container wrapping the parallax background and content */}
+        <div ref={containerRef} className="relative">
+          {/* Pinned background element (Perfectly fixed) */}
+          <div className="sticky top-0 h-screen w-full overflow-hidden z-0 bg-black">
+            {/* The Image */}
+            <Image
+              src="/images/horizontal images/studio-hero.webp"
+              alt="Studio Hero"
+              fill
+              className="object-cover opacity-60 filter grayscale"
+              priority
+            />
+            {/* Scroll-driven Dark Overlay */}
+            <div ref={overlayRef} className="absolute inset-0 bg-black opacity-0 z-10" />
+          </div>
+
+          {/* Content Wrapper for first 2 sections */}
+          <div className="relative -mt-[100vh] z-10 pointer-events-none">
+            {/* --- First Section (Hero) --- */}
+            <section className="h-screen relative w-full flex flex-col justify-end p-6 md:p-12 pointer-events-auto">
+              <div className="pb-10 w-full flex justify-center">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[4vw] font-medium leading-tight tracking-tight text-center text-neutral-100 whitespace-nowrap">
+                  Taste. Design. Strategy. One cohesive experience.
+                </h1>
+              </div>
+            </section>
+
+            {/* --- Second Section (Editorial Staggered Layout) --- */}
+            <section className="min-h-[110vh] md:min-h-[130vh] w-full flex flex-col justify-between px-6 md:px-12 py-16 md:py-24 pointer-events-auto gap-16 md:gap-20">
+              
+              {/* Top Left Area */}
+              <div className="flex justify-start w-full mt-10 md:mt-20">
+                <div className="w-[75vw] md:w-[28vw] lg:w-[24vw] aspect-[4/5] relative shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                  <Image
+                    src="/images/s3/optimized/atom-eats.webp"
+                    alt="Atom Eats Campaign"
+                    fill
+                    className="object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+                  />
+                </div>
+              </div>
+
+              {/* Bottom Right Area */}
+              <div className="flex justify-end w-full pb-10 md:pb-20 mt-10 md:mt-12">
+                <div className="flex flex-col md:flex-row items-end gap-8 md:gap-12 w-full md:w-auto">
+                  
+                  {/* Text Block to the left of the image on the right */}
+                  <div className="text-left md:text-right pb-4 md:pb-6 max-w-[16rem] md:max-w-xs xl:max-w-[18rem]">
+                    <p className="text-sm md:text-base text-neutral-300 font-light leading-relaxed">
+                      <span className="text-white font-medium block mb-2 text-lg">A new perspective on culinary design.</span>
+                      Scroll down to discover how we transform concepts into
+                      immersive physical and digital spaces that define modern
+                      gastronomy.
+                    </p>
+                  </div>
+                  
+                  {/* Image on the right */}
+                  <div className="w-[75vw] md:w-[26vw] lg:w-[22vw] aspect-[4/5] relative flex-shrink-0 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                    <Image
+                      src="/images/s3/optimized/bombucha.webp"
+                      alt="Bombucha Campaign"
+                      fill
+                      className="object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+                    />
+                  </div>
+                  
+                </div>
+              </div>
+            </section>
+
+            {/* --- Gradient Transition from Sticky Hero to Services --- */}
+            {/* Placed INSIDE the content wrapper so it overlays the sticky image properly */}
+            <div className="relative z-20 w-full h-[25vh] md:h-[40vh] bg-gradient-to-b from-transparent to-[#0a0a0a] pointer-events-none"></div>
+          </div>
+        </div>
+
+        {/* --- Philosophy / Narrative Section (Pinned Reveal) --- */}
+        <section className="philosophy-section relative z-20 bg-[#0a0a0a] w-full h-screen flex items-center px-6 md:px-12">
+          <div className="w-full max-w-7xl mx-auto">
+            <div className="w-full md:w-[60%] lg:w-[50%]">
+              <h2 className="text-2xl md:text-4xl lg:text-[2.8vw] font-light leading-[1.2] tracking-tight text-neutral-200">
+                {"We engineer food storytelling with the same rigor as a Michelin kitchen — structured, intentional, and uncompromising. For ambitious F&B brands, we don’t just create content; we build visual authority.".split(" ").map((word, i) => (
+                  <span key={i} className="reveal-word inline-block mr-[0.25em] mb-[0.1em]">
+                    {word}
+                  </span>
+                ))}
+              </h2>
+            </div>
+          </div>
+        </section>
+
+        {/* --- Services Section --- */}
+        <section ref={servicesRef} className="relative z-20 bg-[#0a0a0a] w-full flex flex-col items-center pb-32 pt-10 md:pt-20 px-6 md:px-12 scroll-mt-20">
+          <div className="w-full max-w-7xl mx-auto flex flex-col gap-32">
+            
+            {/* Service 1: E-commerce photography */}
+            <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+              <div className="flex-1 w-full order-2 md:order-1 space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">01</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">E-commerce Photography</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  High-performance imagery engineered for conversion. We create launch-focused photography for storefronts, paid social drops, and high-intent browsing moments that demand immediate attention.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Launch-Focused Imagery</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Paid Social Asset Production</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Conversion-Led Compositions</li>
+                </ul>
+              </div>
+              <div className="flex-1 w-full order-1 md:order-2 aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
+                 <ServiceImage 
+                    images={eComImages}
+                    alt="E-commerce Photography"
+                  />
+              </div>
+            </div>
+
+            {/* Service 2: Product photography */}
+            <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+              <div className="flex-1 w-full aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
+                  <ServiceImage 
+                    images={productImages}
+                    alt="Product Photography"
+                  />
+              </div>
+              <div className="flex-1 w-full space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">02</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Product Photography</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  Object-led storytelling where texture, light, and finish do the selling. We specialize in packaging-first framing that highlights premium details and brand authority.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Texture & Finish Control</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Packaging-First Framing</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Premium Studio Lighting</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Service 3: Restaurant content */}
+            <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+              <div className="flex-1 w-full order-2 md:order-1 space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">03</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Restaurant Content</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  Cinematic editorial coverage for the modern kitchen. We capture the atmosphere, ritual, and appetite of your space through service-driven storytelling and high-fidelity menu pushes.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Editorial Menu Coverage</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Atmosphere & Ritual Captures</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Dynamic Service Storytelling</li>
+                </ul>
+              </div>
+              <div className="flex-1 w-full order-1 md:order-2 aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
+                  <ServiceImage 
+                    images={restaurantImages}
+                    alt="Restaurant Content"
+                  />
+              </div>
+            </div>
+
+            {/* Service 4: Stop-motion animation */}
+            <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+              <div className="flex-1 w-full aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
+                  <video
+                    src="/images/stop-motion animation/brawny-bear.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover opacity-80 filter transition-all duration-1000 group-hover:scale-105 group-hover:opacity-100"
+                  />
+              </div>
+              <div className="flex-1 w-full space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">04</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Stop-motion Animation</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  Rhythmic motion systems built for retention. We engineer seamless loops and ingredient reveals that increase play value and build brand character in social-first environments.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Seamless Ingredient Reveals</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Playful Rhythmic Pacing</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Social-First Loop Systems</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}

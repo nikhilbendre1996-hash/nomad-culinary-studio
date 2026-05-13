@@ -6,7 +6,12 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['"Rethink Sans"', "sans-serif"],
+        serif: ['"DM Serif Display"', "serif"],
+      },
+    },
   },
   plugins: [],
 };

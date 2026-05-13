@@ -1,9 +1,9 @@
-const sharp = require('sharp');
-const fs = require('fs');
-const path = require('path');
+const sharp = require("sharp");
+const fs = require("fs");
+const path = require("path");
 
-const inputDir = path.join(__dirname, '../public/images/s3');
-const outputDir = path.join(__dirname, '../public/images/s3/optimized');
+const inputDir = path.join(__dirname, "../public/images/s3");
+const outputDir = path.join(__dirname, "../public/images/s3/optimized");
 
 if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
@@ -16,7 +16,7 @@ fs.readdir(inputDir, async (err, files) => {
     process.exit(1);
   }
 
-  const imageFiles = files.filter(file => /\.(jpg|jpeg|png)$/i.test(file));
+  const imageFiles = files.filter((file) => /\.(jpg|jpeg|png)$/i.test(file));
 
   console.log(`Found ${imageFiles.length} images to optimize.`);
 
@@ -30,7 +30,7 @@ fs.readdir(inputDir, async (err, files) => {
         .resize({ width: 800, withoutEnlargement: true }) // Resize to reasonable width
         .webp({ quality: 80 }) // Convert to webp with 80% quality
         .toFile(outputPath);
-      
+
       console.log(`Optimized: ${file} -> ${path.basename(outputPath)}`);
     } catch (error) {
       console.error(`Error optimizing ${file}:`, error);

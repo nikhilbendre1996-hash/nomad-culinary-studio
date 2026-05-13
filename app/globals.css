@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body {
+  font-family: "Rethink Sans", sans-serif;
+}
+
+/* Custom magnetic cursor — hide native cursor on pointer devices */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"],
+  [data-cursor],
+  input,
+  textarea,
+  select,
+  label {
+    cursor: none !important;
+  }
+}

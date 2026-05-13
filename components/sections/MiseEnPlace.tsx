@@ -7,28 +7,32 @@ const stations = [
   {
     label: "Source",
     short: "Research, ingredients, surfaces",
-    detail: "Ingredients, references, surfaces, and appetite cues are gathered before the first frame.",
+    detail:
+      "Ingredients, references, surfaces, and appetite cues are gathered before the first frame.",
     note: "We collect appetite cues before the camera ever arrives.",
     metric: "References / ingredients / cues",
   },
   {
     label: "Compose",
     short: "Plating, angles, negative space",
-    detail: "Angles, props, light falloff, and negative space are chosen like plating decisions.",
+    detail:
+      "Angles, props, light falloff, and negative space are chosen like plating decisions.",
     note: "The frame is plated before it is photographed.",
     metric: "Angles / props / lighting",
   },
   {
     label: "Capture",
     short: "Motion, stills, paid formats",
-    detail: "Every shot is built to hold attention in motion, stills, and paid formats.",
+    detail:
+      "Every shot is built to hold attention in motion, stills, and paid formats.",
     note: "Every asset is built to perform across the full campaign stack.",
     metric: "Stills / motion / social",
   },
   {
     label: "Serve",
     short: "Delivery, launch, recall",
-    detail: "The final cut leaves the kitchen ready to sell, launch, and stay remembered.",
+    detail:
+      "The final cut leaves the kitchen ready to sell, launch, and stay remembered.",
     note: "The work leaves the kitchen ready to move revenue, not just win praise.",
     metric: "Launch / menu / memory",
   },
@@ -74,7 +78,7 @@ export default function MiseEnPlace() {
     };
   }, []);
 
-    return (
+  return (
     <section ref={sectionRef} className="mise-root">
       <div className="mise-shell">
         <div className="mise-intro">
@@ -87,8 +91,9 @@ export default function MiseEnPlace() {
 
           <div className="mise-intro-side">
             <p className="mise-copy">
-              Nomad builds culinary storytelling the way a serious kitchen builds
-              service: measured, prepped, and ready before the heat arrives.
+              Nomad builds culinary storytelling the way a serious kitchen
+              builds service: measured, prepped, and ready before the heat
+              arrives.
             </p>
 
             <div className="mise-intro-rule" aria-hidden="true">
@@ -110,8 +115,14 @@ export default function MiseEnPlace() {
             if (!board) return;
 
             const bounds = board.getBoundingClientRect();
-            board.style.setProperty("--mise-glow-x", `${event.clientX - bounds.left}px`);
-            board.style.setProperty("--mise-glow-y", `${event.clientY - bounds.top}px`);
+            board.style.setProperty(
+              "--mise-glow-x",
+              `${event.clientX - bounds.left}px`,
+            );
+            board.style.setProperty(
+              "--mise-glow-y",
+              `${event.clientY - bounds.top}px`,
+            );
           }}
         >
           <div className="mise-grid" aria-hidden="true" />
@@ -134,7 +145,9 @@ export default function MiseEnPlace() {
                   <h3>{stations[activeIndex].label}</h3>
                   <span>{String(activeIndex + 1).padStart(2, "0")}</span>
                 </div>
-                <p className="mise-spotlight-note">{stations[activeIndex].note}</p>
+                <p className="mise-spotlight-note">
+                  {stations[activeIndex].note}
+                </p>
                 <div className="mise-spotlight-meta">
                   <span>{stations[activeIndex].metric}</span>
                   <span>Prep before pressure</span>
@@ -159,8 +172,12 @@ export default function MiseEnPlace() {
               role="button"
               tabIndex={0}
               aria-pressed={index === activeIndex}
+              data-cursor="open"
+              data-cursor-text={station.label}
             >
-              <span className="mise-panel-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="mise-panel-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <div className="mise-panel-station-head">
                 <h3>{station.label}</h3>
                 <span className="mise-panel-dot" aria-hidden="true" />
@@ -177,10 +194,15 @@ export default function MiseEnPlace() {
             }}
           >
             <span className="mise-rail-label">
-              Built for launches, menus, campaigns, and brands with appetite for distinction.
+              Built for launches, menus, campaigns, and brands with appetite for
+              distinction.
             </span>
             <span className="mise-rail-progress" aria-hidden="true">
-              <span style={{ width: `${((activeIndex + 1) / stations.length) * 100}%` }} />
+              <span
+                style={{
+                  width: `${((activeIndex + 1) / stations.length) * 100}%`,
+                }}
+              />
             </span>
           </div>
         </div>
@@ -190,7 +212,11 @@ export default function MiseEnPlace() {
         .mise-root {
           position: relative;
           background:
-            radial-gradient(circle at top left, rgba(153, 27, 31, 0.08), transparent 24%),
+            radial-gradient(
+              circle at top left,
+              rgba(153, 27, 31, 0.08),
+              transparent 24%
+            ),
             #f2eee7;
           color: #121111;
           overflow: hidden;
@@ -293,8 +319,11 @@ export default function MiseEnPlace() {
             "rail rail";
           gap: 18px;
           padding: clamp(26px, 3vw, 36px);
-          background:
-            linear-gradient(180deg, rgba(12, 11, 11, 0.96), rgba(18, 16, 16, 0.98));
+          background: linear-gradient(
+            180deg,
+            rgba(12, 11, 11, 0.96),
+            rgba(18, 16, 16, 0.98)
+          );
           border: 1px solid rgba(18, 17, 17, 0.12);
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -307,7 +336,11 @@ export default function MiseEnPlace() {
           inset: 0;
           background-image:
             linear-gradient(rgba(242, 238, 231, 0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(242, 238, 231, 0.045) 1px, transparent 1px);
+            linear-gradient(
+              90deg,
+              rgba(242, 238, 231, 0.045) 1px,
+              transparent 1px
+            );
           background-size: 120px 120px;
           pointer-events: none;
         }
@@ -316,8 +349,16 @@ export default function MiseEnPlace() {
           position: absolute;
           inset: 0;
           background:
-            radial-gradient(circle at var(--mise-glow-x) var(--mise-glow-y), rgba(187, 32, 38, 0.18), transparent 24%),
-            radial-gradient(circle at 20% 85%, rgba(242, 238, 231, 0.08), transparent 30%);
+            radial-gradient(
+              circle at var(--mise-glow-x) var(--mise-glow-y),
+              rgba(187, 32, 38, 0.18),
+              transparent 24%
+            ),
+            radial-gradient(
+              circle at 20% 85%,
+              rgba(242, 238, 231, 0.08),
+              transparent 30%
+            );
           mix-blend-mode: screen;
           pointer-events: none;
         }
@@ -363,7 +404,11 @@ export default function MiseEnPlace() {
           overflow: hidden;
           padding-bottom: 198px;
           background:
-            linear-gradient(180deg, rgba(153, 27, 31, 0.24), rgba(153, 27, 31, 0.04)),
+            linear-gradient(
+              180deg,
+              rgba(153, 27, 31, 0.24),
+              rgba(153, 27, 31, 0.04)
+            ),
             rgba(255, 255, 255, 0.03);
         }
 
@@ -399,7 +444,11 @@ export default function MiseEnPlace() {
           padding: 20px;
           border: 1px solid rgba(244, 237, 229, 0.12);
           background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+            linear-gradient(
+              180deg,
+              rgba(255, 255, 255, 0.06),
+              rgba(255, 255, 255, 0.02)
+            ),
             rgba(0, 0, 0, 0.14);
           box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
@@ -518,7 +567,10 @@ export default function MiseEnPlace() {
           border-radius: 999px;
           background: rgba(244, 237, 229, 0.22);
           box-shadow: 0 0 0 1px rgba(244, 237, 229, 0.14);
-          transition: background 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+          transition:
+            background 220ms ease,
+            box-shadow 220ms ease,
+            transform 220ms ease;
         }
 
         .mise-panel-station {
@@ -526,13 +578,21 @@ export default function MiseEnPlace() {
           cursor: pointer;
         }
 
-        .mise-source { grid-area: source; }
+        .mise-source {
+          grid-area: source;
+        }
 
-        .mise-compose { grid-area: compose; }
+        .mise-compose {
+          grid-area: compose;
+        }
 
-        .mise-capture { grid-area: capture; }
+        .mise-capture {
+          grid-area: capture;
+        }
 
-        .mise-serve { grid-area: serve; }
+        .mise-serve {
+          grid-area: serve;
+        }
 
         .mise-panel-station:hover,
         .mise-panel-station:focus-visible,
@@ -570,8 +630,12 @@ export default function MiseEnPlace() {
           justify-content: space-between;
           gap: 24px;
           padding: 0 28px;
-          background:
-            linear-gradient(135deg, #bb2026 0%, #991b1f 52%, #6b0f14 100%);
+          background: linear-gradient(
+            135deg,
+            #bb2026 0%,
+            #991b1f 52%,
+            #6b0f14 100%
+          );
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.14),
             0 20px 40px rgba(0, 0, 0, 0.22);

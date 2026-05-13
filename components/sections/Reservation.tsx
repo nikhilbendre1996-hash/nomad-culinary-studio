@@ -30,9 +30,9 @@ const scopeOptions = [
 
 export default function Reservation() {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [feedback, setFeedback] = useState("");
 
   const subject = useMemo(() => {
@@ -66,7 +66,10 @@ export default function Reservation() {
         }),
       });
 
-      const result = (await response.json()) as { ok?: boolean; error?: string };
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+      };
 
       if (!response.ok || !result.ok) {
         throw new Error(result.error || "Unable to submit inquiry.");
@@ -94,7 +97,8 @@ export default function Reservation() {
           <p className="reservation-copy">
             Nomad was shaped by culinary discipline, not by content trends. We
             work with launches, menus, hospitality groups, and F&B brands that
-            need their visual language to feel precise, memorable, and expensive.
+            need their visual language to feel precise, memorable, and
+            expensive.
           </p>
 
           <div className="reservation-principles">
@@ -129,7 +133,10 @@ export default function Reservation() {
                   type="text"
                   value={form.name}
                   onChange={(event) =>
-                    setForm((current) => ({ ...current, name: event.target.value }))
+                    setForm((current) => ({
+                      ...current,
+                      name: event.target.value,
+                    }))
                   }
                   required
                 />
@@ -141,7 +148,10 @@ export default function Reservation() {
                   type="email"
                   value={form.email}
                   onChange={(event) =>
-                    setForm((current) => ({ ...current, email: event.target.value }))
+                    setForm((current) => ({
+                      ...current,
+                      email: event.target.value,
+                    }))
                   }
                   required
                 />
@@ -153,7 +163,10 @@ export default function Reservation() {
                   type="text"
                   value={form.brand}
                   onChange={(event) =>
-                    setForm((current) => ({ ...current, brand: event.target.value }))
+                    setForm((current) => ({
+                      ...current,
+                      brand: event.target.value,
+                    }))
                   }
                 />
               </label>
@@ -179,7 +192,10 @@ export default function Reservation() {
                   <select
                     value={form.scope}
                     onChange={(event) =>
-                      setForm((current) => ({ ...current, scope: event.target.value }))
+                      setForm((current) => ({
+                        ...current,
+                        scope: event.target.value,
+                      }))
                     }
                   >
                     <option value="">Select</option>
@@ -197,7 +213,10 @@ export default function Reservation() {
                 <textarea
                   value={form.message}
                   onChange={(event) =>
-                    setForm((current) => ({ ...current, message: event.target.value }))
+                    setForm((current) => ({
+                      ...current,
+                      message: event.target.value,
+                    }))
                   }
                   rows={4}
                   required
@@ -229,7 +248,11 @@ export default function Reservation() {
         .reservation-root {
           position: relative;
           background:
-            radial-gradient(circle at top center, rgba(153, 27, 31, 0.16), transparent 20%),
+            radial-gradient(
+              circle at top center,
+              rgba(153, 27, 31, 0.16),
+              transparent 20%
+            ),
             #0a0909;
           color: #f3ede4;
           overflow: hidden;
@@ -318,7 +341,11 @@ export default function Reservation() {
 
         .reservation-card {
           background:
-            radial-gradient(circle at top right, rgba(153, 27, 31, 0.08), transparent 28%),
+            radial-gradient(
+              circle at top right,
+              rgba(153, 27, 31, 0.08),
+              transparent 28%
+            ),
             #f2eee7;
           color: #121111;
           padding: clamp(28px, 3vw, 40px);
@@ -413,8 +440,12 @@ export default function Reservation() {
         .reservation-submit {
           width: fit-content;
           border: 0;
-          background:
-            linear-gradient(135deg, #bb2026 0%, #991b1f 52%, #6b0f14 100%);
+          background: linear-gradient(
+            135deg,
+            #bb2026 0%,
+            #991b1f 52%,
+            #6b0f14 100%
+          );
           color: #f7f2ec;
           padding: 16px 28px;
           font-family: "Rethink Sans", sans-serif;
@@ -423,7 +454,9 @@ export default function Reservation() {
           letter-spacing: 0.06em;
           text-transform: uppercase;
           cursor: pointer;
-          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
           box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.16),
             0 14px 35px rgba(107, 15, 20, 0.24);

@@ -58,7 +58,8 @@ export default function ThePass() {
   }, [activeIndex]);
 
   useLayoutEffect(() => {
-    if (!sectionRef.current || !viewportRef.current || !trackRef.current) return;
+    if (!sectionRef.current || !viewportRef.current || !trackRef.current)
+      return;
 
     const section = sectionRef.current;
     const viewport = viewportRef.current;
@@ -85,7 +86,9 @@ export default function ThePass() {
         }
       });
 
-      setActiveIndex((current) => (current === closestIndex ? current : closestIndex));
+      setActiveIndex((current) =>
+        current === closestIndex ? current : closestIndex,
+      );
     };
 
     const setScrollProgress = (nextProgress: number) => {
@@ -99,10 +102,17 @@ export default function ThePass() {
       const trigger = scrollTriggerRef.current;
       if (!trigger) return;
 
-      const boundedIndex = gsap.utils.clamp(0, featuredProjects.length - 1, index);
+      const boundedIndex = gsap.utils.clamp(
+        0,
+        featuredProjects.length - 1,
+        index,
+      );
       const targetProgress =
-        featuredProjects.length === 1 ? 0 : boundedIndex / (featuredProjects.length - 1);
-      const targetScroll = trigger.start + (trigger.end - trigger.start) * targetProgress;
+        featuredProjects.length === 1
+          ? 0
+          : boundedIndex / (featuredProjects.length - 1);
+      const targetScroll =
+        trigger.start + (trigger.end - trigger.start) * targetProgress;
 
       window.scrollTo({
         top: targetScroll,
@@ -131,7 +141,9 @@ export default function ThePass() {
         const delta = event.clientX - dragStateRef.current.startX;
         const progressDelta = delta / overflow;
         const nextProgress = dragStateRef.current.startProgress - progressDelta;
-        const targetScroll = trigger.start + (trigger.end - trigger.start) * clampProgress(nextProgress);
+        const targetScroll =
+          trigger.start +
+          (trigger.end - trigger.start) * clampProgress(nextProgress);
         trigger.scroll(targetScroll);
       };
 
@@ -158,7 +170,8 @@ export default function ThePass() {
 
     mm.add("(min-width: 961px)", () => {
       setIsDesktop(true);
-      const getShift = () => Math.max(track.scrollWidth - viewport.clientWidth, 0);
+      const getShift = () =>
+        Math.max(track.scrollWidth - viewport.clientWidth, 0);
 
       const tween = gsap.to(track, {
         x: () => -getShift(),
@@ -170,7 +183,8 @@ export default function ThePass() {
         trigger: section,
         animation: tween,
         start: "top top",
-        end: () => `+=${Math.max(getShift() + window.innerHeight * 0.35, window.innerHeight * 1.15)}`,
+        end: () =>
+          `+=${Math.max(getShift() + window.innerHeight * 0.35, window.innerHeight * 1.15)}`,
         scrub: 1,
         pin: true,
         anticipatePin: 1,
@@ -205,13 +219,16 @@ export default function ThePass() {
 
       const handleScroll = () => {
         const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-        const nextProgress = maxScroll <= 0 ? 0 : viewport.scrollLeft / maxScroll;
+        const nextProgress =
+          maxScroll <= 0 ? 0 : viewport.scrollLeft / maxScroll;
         setScrollProgress(nextProgress);
 
         const centers = cardRefs.current.map((card) => {
           if (!card) return Number.POSITIVE_INFINITY;
           return Math.abs(
-            card.offsetLeft + card.offsetWidth / 2 - (viewport.scrollLeft + viewport.clientWidth / 2),
+            card.offsetLeft +
+              card.offsetWidth / 2 -
+              (viewport.scrollLeft + viewport.clientWidth / 2),
           );
         });
 
@@ -242,13 +259,24 @@ export default function ThePass() {
 
   const handleStep = (direction: -1 | 1) => {
     if (isDesktop) {
-      const target = gsap.utils.clamp(0, featuredProjects.length - 1, activeIndex + direction);
+      const target = gsap.utils.clamp(
+        0,
+        featuredProjects.length - 1,
+        activeIndex + direction,
+      );
       goToCardRef.current(target);
       return;
     }
 
     const viewport = viewportRef.current;
-    const targetCard = cardRefs.current[gsap.utils.clamp(0, featuredProjects.length - 1, activeIndex + direction)];
+    const targetCard =
+      cardRefs.current[
+        gsap.utils.clamp(
+          0,
+          featuredProjects.length - 1,
+          activeIndex + direction,
+        )
+      ];
 
     if (!viewport || !targetCard) return;
 
@@ -268,8 +296,9 @@ export default function ThePass() {
               Proof, chosen with the same discipline as the final plate.
             </h2>
             <p className="pass-copy">
-              Nomad does not present a feed of work. We edit for memory, appetite,
-              and visual authority, then pass each frame forward at the right moment.
+              Nomad does not present a feed of work. We edit for memory,
+              appetite, and visual authority, then pass each frame forward at
+              the right moment.
             </p>
 
             <div className="pass-rule">
@@ -286,10 +315,18 @@ export default function ThePass() {
             </div>
 
             <div className="pass-controls">
-              <button type="button" onClick={() => handleStep(-1)} aria-label="Previous project">
+              <button
+                type="button"
+                onClick={() => handleStep(-1)}
+                aria-label="Previous project"
+              >
                 Prev
               </button>
-              <button type="button" onClick={() => handleStep(1)} aria-label="Next project">
+              <button
+                type="button"
+                onClick={() => handleStep(1)}
+                aria-label="Next project"
+              >
                 Next
               </button>
             </div>
@@ -298,10 +335,12 @@ export default function ThePass() {
           <div className="pass-stage">
             <div className="pass-stage-top">
               <span>Selected frames</span>
-              <span>{isDesktop ? "Scroll or drag sideways" : "Swipe sideways"}</span>
+              <span>
+                {isDesktop ? "Scroll or drag sideways" : "Swipe sideways"}
+              </span>
             </div>
 
-            <div ref={viewportRef} className="pass-viewport">
+            <div ref={viewportRef} className="pass-viewport" data-cursor="drag" data-cursor-text="Drag">
               <div ref={trackRef} className="pass-track">
                 {featuredProjects.map((project, index) => {
                   const isActive = index === activeIndex;
@@ -313,6 +352,8 @@ export default function ThePass() {
                         cardRefs.current[index] = element;
                       }}
                       className={`pass-card${isActive ? " is-active" : ""}`}
+                      data-cursor="view"
+                      data-cursor-text={project.title}
                     >
                       <div className="pass-card-marks" aria-hidden="true">
                         <span />
@@ -357,7 +398,11 @@ export default function ThePass() {
           position: relative;
           min-height: 100vh;
           background:
-            radial-gradient(circle at top center, rgba(153, 27, 31, 0.12), transparent 22%),
+            radial-gradient(
+              circle at top center,
+              rgba(153, 27, 31, 0.12),
+              transparent 22%
+            ),
             linear-gradient(180deg, #060606 0%, #0b0909 100%);
           color: #f3ede4;
           overflow: clip;
@@ -557,7 +602,11 @@ export default function ThePass() {
           display: flex;
           flex-direction: column;
           background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0)),
+            linear-gradient(
+              180deg,
+              rgba(255, 255, 255, 0.03),
+              rgba(255, 255, 255, 0)
+            ),
             #0f0d0d;
           border: 1px solid rgba(243, 237, 228, 0.12);
           box-shadow:
@@ -642,7 +691,11 @@ export default function ThePass() {
           padding: 22px 24px 26px;
           background:
             linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
-            linear-gradient(180deg, rgba(107, 15, 20, 0.15), rgba(107, 15, 20, 0));
+            linear-gradient(
+              180deg,
+              rgba(107, 15, 20, 0.15),
+              rgba(107, 15, 20, 0)
+            );
         }
 
         .pass-card-meta {
