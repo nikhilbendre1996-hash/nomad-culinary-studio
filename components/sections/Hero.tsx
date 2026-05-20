@@ -12,9 +12,53 @@ export default function Hero() {
   const navRef = useRef<HTMLElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const textBlockRef = useRef<HTMLDivElement>(null);
+  const video1WrapperRef = useRef<HTMLDivElement>(null);
+  const video2WrapperRef = useRef<HTMLDivElement>(null);
+  const video1Ref = useRef<HTMLVideoElement>(null);
+  const video2Ref = useRef<HTMLVideoElement>(null);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;
+
+    // Pause/play videos when section is in/out of viewport to conserve resources
+    const observerOptions = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.05,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        const isVisible = entry.isIntersecting;
+        
+        if (videoRef.current) {
+          if (isVisible) {
+            videoRef.current.play().catch(() => {});
+          } else {
+            videoRef.current.pause();
+          }
+        }
+
+        if (video1Ref.current) {
+          if (isVisible) {
+            video1Ref.current.play().catch(() => {});
+          } else {
+            video1Ref.current.pause();
+          }
+        }
+
+        if (video2Ref.current) {
+          if (isVisible) {
+            video2Ref.current.play().catch(() => {});
+          } else {
+            video2Ref.current.pause();
+          }
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    observer.observe(containerRef.current);
 
     const ctx = gsap.context(() => {
       const globalNavbar = document.getElementById("global-navbar");
@@ -33,6 +77,20 @@ export default function Hero() {
         opacity: 0,
         y: 120,
       });
+
+      // Setup initial states for left-side videos
+      if (video1WrapperRef.current) {
+        gsap.set(video1WrapperRef.current, {
+          opacity: 0,
+          y: 120,
+        });
+      }
+      if (video2WrapperRef.current) {
+        gsap.set(video2WrapperRef.current, {
+          opacity: 0,
+          y: 200,
+        });
+      }
 
       if (globalNavbar) {
         gsap.set(globalNavbar, { opacity: 0, pointerEvents: "none" });
@@ -125,6 +183,27 @@ export default function Hero() {
             ease: "power3.out",
           },
           22,
+        )
+        // Left-side videos fade in and rise with a cascading delay
+        .to(
+          video1WrapperRef.current,
+          {
+            opacity: 1,
+            y: -40, // Editorial offset (slightly higher)
+            duration: 15,
+            ease: "power3.out",
+          },
+          22,
+        )
+        .to(
+          video2WrapperRef.current,
+          {
+            opacity: 1,
+            y: 40, // Editorial offset (slightly lower)
+            duration: 15,
+            ease: "power3.out",
+          },
+          24, // Cascade delay
         );
 
       tl.addLabel("heroEnd", 35);
@@ -172,6 +251,32 @@ export default function Hero() {
           scrub: true,
         },
       });
+
+      // Opposing parallax effect on left-side videos
+      if (video1WrapperRef.current) {
+        gsap.to(video1WrapperRef.current, {
+          yPercent: -15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "+=100%",
+            scrub: true,
+          },
+        });
+      }
+      if (video2WrapperRef.current) {
+        gsap.to(video2WrapperRef.current, {
+          yPercent: 15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "+=100%",
+            scrub: true,
+          },
+        });
+      }
     }, containerRef);
 
     const handleResize = () => ScrollTrigger.refresh();
@@ -179,6 +284,7 @@ export default function Hero() {
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      observer.disconnect();
       ctx.revert();
     };
   }, []);
@@ -267,6 +373,43 @@ export default function Hero() {
               className="wordmark-logo h-12 md:h-20 object-contain w-full max-w-[400px]"
               style={{ filter: "invert(1)" }}
             />
+          </div>
+
+          {/* Left-Side Videos Container */}
+          <div className="hidden lg:flex absolute left-10 xl:left-20 top-1/2 -translate-y-1/2 items-center gap-6 xl:gap-10 z-20 pointer-events-none">
+            {/* Video 1: Theobroma Reel */}
+            <div
+              ref={video1WrapperRef}
+              className="relative w-[180px] xl:w-[220px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+            >
+              <video
+                ref={video1Ref}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/hero videos/theobroma_reel.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            {/* Video 2: Salted Caramel Teaser */}
+            <div
+              ref={video2WrapperRef}
+              className="relative w-[180px] xl:w-[220px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+            >
+              <video
+                ref={video2Ref}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/hero videos/salted_caramel_teaser.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
 
           {/* Text Block — rises from below into bottom-right position */}

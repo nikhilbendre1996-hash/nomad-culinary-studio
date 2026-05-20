@@ -83,11 +83,9 @@ export default function Footer() {
             <span className="footer-signature-word footer-signature-word-left">
               NOMAD
             </span>
-            <span className="footer-signature-rail">
-              <span className="footer-signature-sheen" />
-            </span>
+            <span className="footer-signature-rail" />
             <span className="footer-signature-word footer-signature-word-right">
-              STUDIO
+              CULINARY
             </span>
           </div>
         </div>
@@ -292,41 +290,51 @@ export default function Footer() {
         }
 
         .footer-signature-wrap {
-          padding-top: 6px;
-          padding-bottom: 24px;
+          padding-top: clamp(24px, 4vw, 48px);
+          padding-bottom: clamp(32px, 5vw, 64px);
         }
 
         .footer-signature {
-          display: grid;
-          grid-template-columns: auto minmax(180px, 1fr) auto;
-          align-items: end;
-          gap: clamp(18px, 2vw, 32px);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: clamp(20px, 3vw, 48px);
+          width: 100%;
+          font-size: clamp(3rem, 9.2vw, 9rem); /* Set base font-size here so rail inherits and scales perfectly */
         }
 
         .footer-signature-word {
           font-family: "Rethink Sans", sans-serif;
           font-weight: 800;
-          letter-spacing: -0.08em;
+          letter-spacing: -0.06em;
           line-height: 0.8;
-          color: #f7f2ec;
           text-transform: uppercase;
-        }
+          font-size: 1em; /* Inherits fluid parent's font-size perfectly */
+          flex-shrink: 0;
+          display: inline-block;
+          padding: 0 0.05em; /* Prevents text-clip box clipping on end characters like 'D' and 'Y' */
 
-        .footer-signature-word-left {
-          font-size: clamp(4.4rem, 10.8vw, 11rem);
-        }
-
-        .footer-signature-word-right {
-          font-size: clamp(3rem, 8.6vw, 8.2rem);
-          margin-bottom: 0.08em;
+          /* Gradients and background clipping for text sheen */
+          background: linear-gradient(
+            90deg,
+            #f7f2ec 0%,
+            #f7f2ec 35%,
+            #b71f26 45%,
+            #f7f2ec 55%,
+            #f7f2ec 100%
+          );
+          background-size: 300% 100%;
+          background-position: 100% 0;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: textSheen 8s ease-in-out infinite;
         }
 
         .footer-signature-rail {
           position: relative;
           display: block;
-          min-width: 0;
-          height: clamp(84px, 10vw, 160px);
-          overflow: hidden;
+          flex-grow: 1;
+          height: 0.74em; /* Correctly scales to ~106px Cap-Height matching the text! */
           background: linear-gradient(
             135deg,
             #b71f26 0%,
@@ -337,44 +345,7 @@ export default function Footer() {
             inset 0 1px 0 rgba(255, 255, 255, 0.14),
             inset 0 -1px 0 rgba(0, 0, 0, 0.28),
             0 18px 50px rgba(0, 0, 0, 0.28);
-        }
-
-        .footer-signature-rail::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.02) 0%,
-            rgba(255, 255, 255, 0.08) 25%,
-            rgba(255, 255, 255, 0.02) 52%,
-            rgba(0, 0, 0, 0.14) 100%
-          );
-        }
-
-        .footer-signature-rail::after {
-          content: "";
-          position: absolute;
-          inset: 14px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          pointer-events: none;
-        }
-
-        .footer-signature-sheen {
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          left: -20%;
-          width: 20%;
-          background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(255, 255, 255, 0.18) 50%,
-            transparent 100%
-          );
-          transform: skewX(-18deg);
-          animation: footerSheen 8s ease-in-out infinite;
-          mix-blend-mode: screen;
+          border-radius: 4px;
         }
 
         .footer-legal {
@@ -412,22 +383,12 @@ export default function Footer() {
           text-align: right;
         }
 
-        @keyframes footerSheen {
-          0%,
-          12% {
-            transform: translateX(0%) skewX(-18deg);
-            opacity: 0;
+        @keyframes textSheen {
+          0%, 15% {
+            background-position: 150% 0;
           }
-
-          22%,
-          34% {
-            transform: translateX(520%) skewX(-18deg);
-            opacity: 1;
-          }
-
-          100% {
-            transform: translateX(520%) skewX(-18deg);
-            opacity: 0;
+          35%, 100% {
+            background-position: -50% 0;
           }
         }
 
@@ -449,18 +410,7 @@ export default function Footer() {
             margin-top: 10px;
           }
 
-          .footer-signature {
-            grid-template-columns: 1fr;
-            align-items: start;
-          }
 
-          .footer-signature-rail {
-            order: 3;
-          }
-
-          .footer-signature-word-right {
-            justify-self: end;
-          }
         }
 
         @media (max-width: 720px) {
@@ -494,10 +444,6 @@ export default function Footer() {
 
           .footer-signature-wrap {
             padding-bottom: 18px;
-          }
-
-          .footer-signature-rail {
-            height: 72px;
           }
 
           .footer-legal {

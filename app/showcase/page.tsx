@@ -129,21 +129,34 @@ const showcaseItems: ShowcaseItem[] = [
 ];
 
 const serviceNotes: Record<string, string> = {
-  "E-commerce photography":
-    "Performance-minded frames for storefronts, launches, and paid placements.",
-  "Product photography":
-    "Object-led compositions with premium light, texture, and finish control.",
-  "Restaurant content":
-    "Editorial coverage for menus, openings, ambience, and service-driven storytelling.",
-  "Stop-motion animations":
-    "Motion systems built for loops, transitions, cutdowns, and social-first storytelling.",
+  "Product Story-Telling":
+    "Object-led compositions highlighting premium texture, light, and finish control to build brand narrative.",
+  "Digital Ads":
+    "High-performance campaign frames engineered for storefront conversion, launches, and paid social drops.",
+  "Recipe Content":
+    "Step-by-step culinary captures focused on ingredient clarity, preparation flow, and recipe recall.",
+  "F&B Content":
+    "Cinematic editorial coverage for ambitious food and beverage brands, highlighting flavor and craft.",
+  "Stop-Motion Animations":
+    "Rhythmic motion systems built for seamless ingredient loops, transitions, and social-first storytelling.",
 };
 
-const services = Object.entries(serviceNotes).map(([name, note]) => ({
-  name,
-  note,
-  count: showcaseItems.filter((item) => item.service === name).length,
-}));
+const serviceCountMapping: Record<string, string[]> = {
+  "Product Story-Telling": ["Product photography"],
+  "Digital Ads": ["E-commerce photography"],
+  "Recipe Content": ["Restaurant content"],
+  "F&B Content": ["Restaurant content"],
+  "Stop-Motion Animations": ["Stop-motion animations", "Stop-motion animation"],
+};
+
+const services = Object.entries(serviceNotes).map(([name, note]) => {
+  const oldCategories = serviceCountMapping[name] || [name];
+  return {
+    name,
+    note,
+    count: showcaseItems.filter((item) => oldCategories.includes(item.service)).length,
+  };
+});
 
 export default function ShowcasePage() {
   return (
@@ -438,7 +451,7 @@ export default function ShowcasePage() {
 
         .showcase-guide-strip {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(5, minmax(0, 1fr));
           gap: 18px;
           align-items: center;
           padding: 14px 0 18px;
@@ -457,11 +470,12 @@ export default function ShowcasePage() {
         }
 
         .showcase-guide-strip span:nth-child(2),
-        .showcase-guide-strip span:nth-child(3) {
+        .showcase-guide-strip span:nth-child(3),
+        .showcase-guide-strip span:nth-child(4) {
           text-align: center;
         }
 
-        .showcase-guide-strip span:nth-child(4) {
+        .showcase-guide-strip span:nth-child(5) {
           text-align: right;
         }
 
@@ -855,7 +869,8 @@ export default function ShowcasePage() {
           .showcase-guide-strip span,
           .showcase-guide-strip span:nth-child(2n),
           .showcase-guide-strip span:nth-child(2n + 1),
-          .showcase-guide-strip span:nth-child(4) {
+          .showcase-guide-strip span:nth-child(4),
+          .showcase-guide-strip span:nth-child(5) {
             text-align: left;
           }
 

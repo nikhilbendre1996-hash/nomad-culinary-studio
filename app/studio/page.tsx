@@ -83,9 +83,13 @@ export default function StudioPage() {
     "/images/product photography/optimized/_NCS5910.webp",
   ];
 
-  const restaurantImages = [
+  const recipeImages = [
     "/images/resturant content/optimized/DSC04099.webp",
     "/images/resturant content/optimized/DSC04121.webp",
+    "/images/resturant content/optimized/DSC04132.webp",
+  ];
+
+  const fbImages = [
     "/images/resturant content/optimized/NCS08974.webp",
     "/images/resturant content/optimized/NCS09002.webp",
     "/images/resturant content/optimized/DSC04132.webp",
@@ -284,75 +288,109 @@ export default function StudioPage() {
         <section ref={servicesRef} className="relative z-20 bg-[#0a0a0a] w-full flex flex-col items-center pb-32 pt-10 md:pt-20 px-6 md:px-12 scroll-mt-20">
           <div className="w-full max-w-7xl mx-auto flex flex-col gap-32">
             
-            {/* Service 1: E-commerce photography */}
+            {/* Service 1: Product Story-Telling */}
             <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
               <div className="flex-1 w-full order-2 md:order-1 space-y-6">
                 <div className="text-neutral-500 font-mono text-sm">01</div>
-                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">E-commerce Photography</h3>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Product Story-Telling</h3>
                 <p className="text-lg text-neutral-400 font-light leading-relaxed">
-                  High-performance imagery engineered for conversion. We create launch-focused photography for storefronts, paid social drops, and high-intent browsing moments that demand immediate attention.
+                  Object-led narratives where texture, light, and styling do the selling. We specialize in conceptual framing that highlights premium details and visual storytelling.
                 </p>
                 <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Launch-Focused Imagery</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Paid Social Asset Production</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Conversion-Led Compositions</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Texture & Finish Control</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Conceptual Studio Framing</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Premium Cinematic Lighting</li>
                 </ul>
               </div>
               <div className="flex-1 w-full order-1 md:order-2 aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
                  <ServiceImage 
-                    images={eComImages}
-                    alt="E-commerce Photography"
+                    images={productImages}
+                    alt="Product Story-Telling"
                   />
               </div>
             </div>
 
-            {/* Service 2: Product photography */}
+            {/* Service 2: Digital Ads */}
             <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
               <div className="flex-1 w-full aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
                   <ServiceImage 
-                    images={productImages}
-                    alt="Product Photography"
+                    images={eComImages}
+                    alt="Digital Ads"
                   />
               </div>
               <div className="flex-1 w-full space-y-6">
                 <div className="text-neutral-500 font-mono text-sm">02</div>
-                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Product Photography</h3>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Digital Ads</h3>
                 <p className="text-lg text-neutral-400 font-light leading-relaxed">
-                  Object-led storytelling where texture, light, and finish do the selling. We specialize in packaging-first framing that highlights premium details and brand authority.
+                  High-performance campaign assets engineered for scroll-stop impact. We create launch-focused assets for storefronts, paid media, and conversion-optimised social flows.
                 </p>
                 <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Texture & Finish Control</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Packaging-First Framing</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Premium Studio Lighting</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Launch-Focused Campaigns</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Paid Social Asset Production</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Conversion-Led Compositions</li>
                 </ul>
               </div>
             </div>
 
-            {/* Service 3: Restaurant content */}
+            {/* Service 3: Recipe Content */}
             <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
               <div className="flex-1 w-full order-2 md:order-1 space-y-6">
                 <div className="text-neutral-500 font-mono text-sm">03</div>
-                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Restaurant Content</h3>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Recipe Content</h3>
                 <p className="text-lg text-neutral-400 font-light leading-relaxed">
-                  Cinematic editorial coverage for the modern kitchen. We capture the atmosphere, ritual, and appetite of your space through service-driven storytelling and high-fidelity menu pushes.
+                  Step-by-step culinary visual captures focused on ingredient clarity. We document the transition from raw materials to plated art, building trust and step-by-step recall.
                 </p>
                 <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Editorial Menu Coverage</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Atmosphere & Ritual Captures</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Dynamic Service Storytelling</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Step-by-Step Culinary Captures</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Modern Ingredient Styling</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Preparation Clarity & Recall</li>
                 </ul>
               </div>
               <div className="flex-1 w-full order-1 md:order-2 aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
                   <ServiceImage 
-                    images={restaurantImages}
-                    alt="Restaurant Content"
+                    images={recipeImages}
+                    alt="Recipe Content"
                   />
               </div>
             </div>
 
-            {/* Service 4: Stop-motion animation */}
+            {/* Service 4: F&B Content */}
             <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
               <div className="flex-1 w-full aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
+                  <ServiceImage 
+                    images={fbImages}
+                    alt="F&B Content"
+                  />
+              </div>
+              <div className="flex-1 w-full space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">04</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">F&B Content</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  Cinematic editorial coverage for ambitious food and beverage brands. We capture atmosphere, character, and kitchen discipline through structured and intentional styling.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Editorial Brand Storytelling</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Flavor-Focused Compositions</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Michelin-Level Visual Rigor</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Service 5: Stop-Motion Animations */}
+            <div className="service-item flex flex-col md:flex-row gap-12 md:gap-20 items-center">
+              <div className="flex-1 w-full order-2 md:order-1 space-y-6">
+                <div className="text-neutral-500 font-mono text-sm">05</div>
+                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Stop-Motion Animations</h3>
+                <p className="text-lg text-neutral-400 font-light leading-relaxed">
+                  Rhythmic motion systems built for retention. We engineer seamless loops, cutdowns, and ingredient reveals that build brand character in social-first environments.
+                </p>
+                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Seamless Ingredient Reveals</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Playful Rhythmic Pacing</li>
+                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Social-First Loop Systems</li>
+                </ul>
+              </div>
+              <div className="flex-1 w-full order-1 md:order-2 aspect-[4/5] relative overflow-hidden bg-neutral-900 group" data-cursor="view" data-cursor-text="Explore">
                   <video
                     src="/images/stop-motion animation/brawny-bear.mp4"
                     autoPlay
@@ -361,18 +399,6 @@ export default function StudioPage() {
                     playsInline
                     className="w-full h-full object-cover opacity-80 filter transition-all duration-1000 group-hover:scale-105 group-hover:opacity-100"
                   />
-              </div>
-              <div className="flex-1 w-full space-y-6">
-                <div className="text-neutral-500 font-mono text-sm">04</div>
-                <h3 className="text-3xl md:text-4xl font-medium tracking-tight">Stop-motion Animation</h3>
-                <p className="text-lg text-neutral-400 font-light leading-relaxed">
-                  Rhythmic motion systems built for retention. We engineer seamless loops and ingredient reveals that increase play value and build brand character in social-first environments.
-                </p>
-                <ul className="pt-4 space-y-2 text-neutral-300 font-light text-sm tracking-wide">
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Seamless Ingredient Reveals</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Playful Rhythmic Pacing</li>
-                  <li className="flex items-center gap-3"><span className="w-8 h-[1px] bg-neutral-700"></span> Social-First Loop Systems</li>
-                </ul>
               </div>
             </div>
 

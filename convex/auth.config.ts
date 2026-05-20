@@ -1,7 +1,7 @@
 export default {
   providers: [
     {
-      domain: "https://easy-unicorn-30.clerk.accounts.dev",
+      domain: "https://sincere-magpie-79.clerk.accounts.dev",
       applicationID: "convex",
     },
   ],

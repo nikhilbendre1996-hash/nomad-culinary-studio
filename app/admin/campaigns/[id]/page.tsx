@@ -45,13 +45,20 @@ export default function CampaignDetailPage({
 
     setIsUploading(true);
     try {
-      // 1. Compress Image
-      const options = {
-        maxSizeMB: 1, // Max 1MB
-        maxWidthOrHeight: 1920,
-        useWebWorker: true,
-      };
-      const compressedFile = await imageCompression(selectedFile, options);
+      // 1. Compress Image (Bypass for GIFs to preserve animation)
+      let fileToUpload = selectedFile;
+      if (selectedFile.type !== "image/gif") {
+        const options = {
+          maxSizeMB: 1, // Max 1MB
+          maxWidthOrHeight: 1920,
+          useWebWorker: true,
+        };
+        try {
+          fileToUpload = await imageCompression(selectedFile, options);
+        } catch (err) {
+          console.warn("Compression failed, uploading original file:", err);
+        }
+      }
 
       // 2. Get Upload URL from Convex
       const postUrl = await generateUploadUrl();
@@ -59,8 +66,8 @@ export default function CampaignDetailPage({
       // 3. Upload to Convex Storage
       const result = await fetch(postUrl, {
         method: "POST",
-        headers: { "Content-Type": compressedFile.type },
-        body: compressedFile,
+        headers: { "Content-Type": fileToUpload.type },
+        body: fileToUpload,
       });
       const { storageId } = await result.json();
 

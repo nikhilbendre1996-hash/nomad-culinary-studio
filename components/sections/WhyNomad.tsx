@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ChefCircle from "@/components/hero-icons/ChefCircle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -360,7 +359,7 @@ export default function WhyNomad() {
                 }}
               >
                 <Image
-                  src={`/images/s3/optimized/${item.src}`}
+                  src={`/images/hero-mid/optimized/${item.src}`}
                   alt={`Collage Image ${item.id}`}
                   fill
                   sizes="(max-width: 768px) 50vw, 33vw"
@@ -379,23 +378,16 @@ export default function WhyNomad() {
         ref={centerContentRef}
         className="relative z-10 flex flex-col items-center justify-center text-center max-w-4xl px-6 pt-[10vh]"
       >
-        <div className="w-24 h-24 sm:w-32 sm:h-32 mb-8 select-none">
-          <ChefCircle className="w-full h-full text-white" />
-        </div>
-
         <h2 className="text-4xl sm:text-6xl md:text-7xl font-semibold text-white leading-[1.1] tracking-tight mb-12 flex flex-col items-center">
           <span className="italic font-serif text-3xl sm:text-5xl md:text-6xl font-normal leading-tight">
-            Irresistable
+            Where your
           </span>
           <span className="font-medium tracking-wide -mt-2">
-            Content Rooted
+            product finds
           </span>
           <span className="flex items-center gap-2 sm:gap-4 -mt-2">
-            <span className="font-medium text-2xl sm:text-4xl md:text-5xl">
-              in{" "}
-            </span>
             <span className="relative italic font-serif font-normal text-3xl sm:text-5xl md:text-6xl">
-              Culinery Experience.
+              its story.
               <span
                 ref={underlineRef}
                 className="absolute left-0 bottom-1 h-[3px] bg-red-600 rounded-full"
