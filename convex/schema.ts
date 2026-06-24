@@ -16,4 +16,10 @@ export default defineSchema({
     imageId: v.id("_storage"),
     order: v.number(),
   }).index("by_campaign", ["campaignId"]),
+  contacts: defineTable({
+    name: v.string(),
+    email: v.string(),
+    message: v.string(),
+    createdAt: v.number(),
+  }),
 });

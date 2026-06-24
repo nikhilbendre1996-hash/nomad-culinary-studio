@@ -356,15 +356,25 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
 
                       <div className="pass-card-media">
                         {frame.imageUrl && (
-                          <Image
-                            src={frame.imageUrl}
-                            alt={frame.title}
-                            fill
-                            sizes="(max-width: 768px) 80vw, 36vw"
-                            className="pass-card-image"
-                            quality={90}
-                            priority={i < 2 && index === 0} // Only prioritize if first campaign
-                          />
+                          <>
+                            <Image
+                              src={frame.imageUrl}
+                              alt=""
+                              fill
+                              className="pass-card-image-blur"
+                              quality={30}
+                              aria-hidden="true"
+                            />
+                            <Image
+                              src={frame.imageUrl}
+                              alt={frame.title}
+                              fill
+                              sizes="(max-width: 768px) 80vw, 36vw"
+                              className="pass-card-image"
+                              quality={90}
+                              priority={i < 2 && index === 0} // Only prioritize if first campaign
+                            />
+                          </>
                         )}
                       </div>
 
@@ -591,8 +601,7 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
 
         .pass-card {
           position: relative;
-          width: clamp(320px, 34vw, 520px);
-          min-height: clamp(520px, 66vh, 700px);
+          width: clamp(280px, 24vw, 380px);
           display: flex;
           flex-direction: column;
           background:
@@ -661,9 +670,17 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
 
         .pass-card-media {
           position: relative;
-          height: 72%;
+          width: 100%;
+          aspect-ratio: 4 / 5;
           overflow: hidden;
           background: #151212;
+        }
+
+        .pass-card-image-blur {
+          object-fit: cover;
+          filter: blur(28px) opacity(0.35) saturate(0.7);
+          transform: scale(1.15);
+          pointer-events: none;
         }
 
         .pass-card-image {
@@ -681,8 +698,8 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
           flex: 1;
           flex-direction: column;
           justify-content: space-between;
-          gap: 18px;
-          padding: 22px 24px 26px;
+          gap: 12px;
+          padding: 16px 20px 20px;
           background:
             linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
             linear-gradient(
@@ -707,18 +724,18 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
         .pass-card-body h3 {
           margin: 0;
           font-family: "Rethink Sans", sans-serif;
-          font-size: clamp(2rem, 2.6vw, 3.1rem);
+          font-size: clamp(1.4rem, 1.8vw, 2.2rem);
           font-weight: 700;
-          line-height: 0.92;
-          letter-spacing: -0.06em;
+          line-height: 0.95;
+          letter-spacing: -0.04em;
         }
 
         .pass-card-body p {
           margin: 0;
           max-width: 24ch;
           font-family: "Rethink Sans", sans-serif;
-          font-size: 0.98rem;
-          line-height: 1.45;
+          font-size: 0.88rem;
+          line-height: 1.4;
           color: rgba(243, 237, 228, 0.72);
         }
 
@@ -771,8 +788,7 @@ export default function CampaignScroll({ campaign, index }: CampaignScrollProps)
           }
 
           .pass-card {
-            width: min(82vw, 420px);
-            min-height: 520px;
+            width: min(76vw, 320px);
             transform: none;
             opacity: 1;
           }

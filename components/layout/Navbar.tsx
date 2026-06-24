@@ -40,12 +40,12 @@ export default function Navbar() {
 
         <div className="flex flex-1 items-center justify-end gap-6 md:gap-10">
           <TransitionLink
-            href="/#contact"
+            href="/contact"
             className="hover:text-red-600 transition-colors"
           >
             Contact
           </TransitionLink>
-          <TransitionLink href="/#about" className="hover:text-red-600 transition-colors">
+          <TransitionLink href="/about" className="hover:text-red-600 transition-colors">
             About
           </TransitionLink>
         </div>

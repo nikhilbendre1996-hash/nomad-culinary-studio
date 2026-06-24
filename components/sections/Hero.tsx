@@ -14,8 +14,10 @@ export default function Hero() {
   const textBlockRef = useRef<HTMLDivElement>(null);
   const video1WrapperRef = useRef<HTMLDivElement>(null);
   const video2WrapperRef = useRef<HTMLDivElement>(null);
+  const video3WrapperRef = useRef<HTMLDivElement>(null);
   const video1Ref = useRef<HTMLVideoElement>(null);
   const video2Ref = useRef<HTMLVideoElement>(null);
+  const video3Ref = useRef<HTMLVideoElement>(null);
 
   useLayoutEffect(() => {
     if (!containerRef.current) return;
@@ -54,6 +56,14 @@ export default function Hero() {
             video2Ref.current.pause();
           }
         }
+
+        if (video3Ref.current) {
+          if (isVisible) {
+            video3Ref.current.play().catch(() => {});
+          } else {
+            video3Ref.current.pause();
+          }
+        }
       });
     };
 
@@ -83,6 +93,12 @@ export default function Hero() {
         gsap.set(video1WrapperRef.current, {
           opacity: 0,
           y: 120,
+        });
+      }
+      if (video3WrapperRef.current) {
+        gsap.set(video3WrapperRef.current, {
+          opacity: 0,
+          y: 160,
         });
       }
       if (video2WrapperRef.current) {
@@ -196,6 +212,16 @@ export default function Hero() {
           22,
         )
         .to(
+          video3WrapperRef.current,
+          {
+            opacity: 1,
+            y: 0, // Editorial offset (centered)
+            duration: 15,
+            ease: "power3.out",
+          },
+          23, // Cascade delay
+        )
+        .to(
           video2WrapperRef.current,
           {
             opacity: 1,
@@ -256,6 +282,18 @@ export default function Hero() {
       if (video1WrapperRef.current) {
         gsap.to(video1WrapperRef.current, {
           yPercent: -15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "+=100%",
+            scrub: true,
+          },
+        });
+      }
+      if (video3WrapperRef.current) {
+        gsap.to(video3WrapperRef.current, {
+          yPercent: -5,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
@@ -346,7 +384,7 @@ export default function Hero() {
               Contact
             </Link>
             <Link
-              href="/#about"
+              href="/about"
               className="hover:text-red-600 transition-colors"
             >
               About
@@ -376,11 +414,11 @@ export default function Hero() {
           </div>
 
           {/* Left-Side Videos Container */}
-          <div className="hidden lg:flex absolute left-10 xl:left-20 top-1/2 -translate-y-1/2 items-center gap-6 xl:gap-10 z-20 pointer-events-none">
+          <div className="hidden lg:flex absolute left-10 xl:left-20 top-1/2 -translate-y-1/2 items-center gap-6 xl:gap-8 z-20 pointer-events-none">
             {/* Video 1: Theobroma Reel */}
             <div
               ref={video1WrapperRef}
-              className="relative w-[180px] xl:w-[220px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+              className="relative w-[140px] xl:w-[180px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
             >
               <video
                 ref={video1Ref}
@@ -394,10 +432,27 @@ export default function Hero() {
               </video>
             </div>
 
+            {/* Video 3: CC Reel */}
+            <div
+              ref={video3WrapperRef}
+              className="relative w-[140px] xl:w-[180px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+            >
+              <video
+                ref={video3Ref}
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/hero videos/cc_reel_compressed.mp4" type="video/mp4" />
+              </video>
+            </div>
+
             {/* Video 2: Salted Caramel Teaser */}
             <div
               ref={video2WrapperRef}
-              className="relative w-[180px] xl:w-[220px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
+              className="relative w-[140px] xl:w-[180px] aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
             >
               <video
                 ref={video2Ref}
@@ -412,44 +467,46 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Text Block — rises from below into bottom-right position */}
-          <div
-            ref={textBlockRef}
-            className="absolute bottom-10 right-10 md:bottom-14 md:right-14 lg:bottom-20 lg:right-20 z-30 max-w-[520px] lg:max-w-[600px] xl:max-w-[640px] text-left"
-          >
-            <p
-              className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45] mb-8"
-              style={{ fontFamily: "'Rethink Sans', sans-serif" }}
+          {/* Text Block — rises from below into position */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 md:bottom-14 lg:left-auto lg:translate-x-0 lg:right-20 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto z-30 w-[calc(100%-48px)] md:w-auto max-w-[520px] lg:max-w-[600px] xl:max-w-[640px]">
+            <div
+              ref={textBlockRef}
+              className="text-center lg:text-left"
             >
-              <span className="font-bold">Nomad Culinary Studio</span> is a
-              chef-founded food content studio built on{" "}
-              <span
-                className="italic"
-                style={{ fontFamily: "'DM Serif Display', serif" }}
+              <p
+                className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45] mb-8"
+                style={{ fontFamily: "'Rethink Sans', sans-serif" }}
               >
-                culinary discipline and digital precision.
-              </span>
-            </p>
-            <p
-              className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45] mb-8"
-              style={{ fontFamily: "'Rethink Sans', sans-serif" }}
-            >
-              We engineer food storytelling with the{" "}
-              <span
-                className="italic"
-                style={{ fontFamily: "'DM Serif Display', serif" }}
+                <span className="font-bold">Nomad Culinary Studio</span> is a
+                chef-founded food content studio built on{" "}
+                <span
+                  className="italic"
+                  style={{ fontFamily: "'DM Serif Display', serif" }}
+                >
+                  culinary discipline and digital precision.
+                </span>
+              </p>
+              <p
+                className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45] mb-8"
+                style={{ fontFamily: "'Rethink Sans', sans-serif" }}
               >
-                same rigor as a Michelin kitchen
-              </span>{" "}
-              — structured, intentional, and uncompromising.
-            </p>
-            <p
-              className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45]"
-              style={{ fontFamily: "'Rethink Sans', sans-serif" }}
-            >
-              For ambitious F&amp;B brands, we don&apos;t just create content;
-              we build <span className="font-bold">visual authority.</span>
-            </p>
+                We engineer food storytelling with the{" "}
+                <span
+                  className="italic"
+                  style={{ fontFamily: "'DM Serif Display', serif" }}
+                >
+                  same rigor as a Michelin kitchen
+                </span>{" "}
+                — structured, intentional, and uncompromising.
+              </p>
+              <p
+                className="text-white text-xl md:text-2xl lg:text-[28px] leading-[1.45]"
+                style={{ fontFamily: "'Rethink Sans', sans-serif" }}
+              >
+                For ambitious F&amp;B brands, we don&apos;t just create content;
+                we build <span className="font-bold">visual authority.</span>
+              </p>
+            </div>
           </div>
         </div>
 

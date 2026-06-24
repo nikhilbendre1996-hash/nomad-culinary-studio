@@ -1,17 +1,7 @@
 "use client";
 
 import Link from "next/link";
-
-const primaryLinks = [
-  [
-    { href: "/#home", label: "Home" },
-    { href: "/showcase", label: "Showcase" },
-  ],
-  [
-    { href: "/#about", label: "About" },
-    { href: "/#contact", label: "Contact" },
-  ],
-];
+import { usePathname } from "next/navigation";
 
 const socialLinks = [
   { href: "https://instagram.com", label: "Instagram" },
@@ -19,6 +9,20 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  const primaryLinks = [
+    [
+      { href: "/#home", label: "Home" },
+      { href: "/showcase", label: "Showcase" },
+    ],
+    [
+      { href: "/about", label: "About" },
+      { href: isHome ? "/#contact" : "/contact", label: "Contact" },
+    ],
+  ];
+
   return (
     <footer id="footer" className="footer-root">
       <div className="footer-cta-band">
@@ -34,7 +38,7 @@ export default function Footer() {
             </h2>
           </div>
 
-          <Link href="/#contact" className="footer-contact-link" data-cursor="open" data-cursor-text="Let's Talk">
+          <Link href={isHome ? "/#contact" : "/contact"} className="footer-contact-link" data-cursor="open" data-cursor-text="Let's Talk">
             <span className="footer-contact-copy">Get in touch</span>
             <span className="footer-contact-arrow" aria-hidden="true">
               →

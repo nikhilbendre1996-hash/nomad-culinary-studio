@@ -1,6 +1,8 @@
 "use client";
 
 import Navbar from "@/components/layout/Navbar";
+import MobileNavbar from "@/components/layout/MobileNavbar";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -63,6 +65,7 @@ const ServiceImage = ({ images, alt }: { images: string[], alt: string }) => {
 };
 
 export default function StudioPage() {
+  const isMobile = useIsMobile();
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
@@ -161,7 +164,7 @@ export default function StudioPage() {
 
   return (
     <>
-      <Navbar />
+      {isMobile ? <MobileNavbar /> : <Navbar />}
       <main className="bg-black text-white selection:bg-white selection:text-black font-sans relative">
         {/* Exact Showcase Guiding Lines Overlay (Global Camera Grid) */}
         <div className="fixed inset-0 pointer-events-none z-[100]">

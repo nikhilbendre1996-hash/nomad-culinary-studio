@@ -3,6 +3,8 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import MobileNavbar from "@/components/layout/MobileNavbar";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 type ShowcaseItem = {
   title: string;
@@ -159,9 +161,16 @@ const services = Object.entries(serviceNotes).map(([name, note]) => {
 });
 
 export default function ShowcasePage() {
+  const isMobile = useIsMobile();
   return (
     <main className="showcase-root">
-      <header className="showcase-header">
+      {isMobile ? (
+        <>
+          <MobileNavbar />
+          <div className="h-20" />
+        </>
+      ) : (
+        <header className="showcase-header">
         <div className="showcase-header-shell">
           <div className="showcase-header-side showcase-header-side-left">
             <Link href="/#home" className="showcase-nav-link">
@@ -188,15 +197,16 @@ export default function ShowcasePage() {
           </Link>
 
           <div className="showcase-header-side showcase-header-side-right">
-            <Link href="/#contact" className="showcase-nav-link">
+            <Link href="/contact" className="showcase-nav-link">
               Contact
             </Link>
-            <Link href="/#about" className="showcase-nav-link">
+            <Link href="/about" className="showcase-nav-link">
               About
             </Link>
           </div>
         </div>
-      </header>
+        </header>
+      )}
 
       <section className="showcase-hero">
         <div className="showcase-shell">
@@ -295,7 +305,7 @@ export default function ShowcasePage() {
           </div>
 
           <div className="showcase-cta-actions">
-            <Link href="/#contact" className="showcase-primary-link">
+            <Link href="/contact" className="showcase-primary-link">
               Start a project
             </Link>
             <Link href="/#home" className="showcase-secondary-link">

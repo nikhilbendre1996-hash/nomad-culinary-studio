@@ -142,7 +142,7 @@ export default function CampaignDetailPage({
               ) : (
                 frames.map((frame, index) => (
                   <div key={frame._id} className="flex gap-6 bg-neutral-900 p-4 rounded-lg border border-neutral-800">
-                    <div className="relative w-32 h-40 flex-shrink-0 bg-neutral-950 rounded-md overflow-hidden border border-neutral-800">
+                    <div className="relative w-28 aspect-[4/5] flex-shrink-0 bg-neutral-950 rounded-md overflow-hidden border border-neutral-800">
                       {frame.imageUrl && (
                         <Image
                           src={frame.imageUrl}

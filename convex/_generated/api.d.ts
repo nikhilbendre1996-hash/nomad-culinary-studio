@@ -9,6 +9,8 @@
  */
 
 import type * as campaigns from "../campaigns.js";
+import type * as contactActions from "../contactActions.js";
+import type * as contacts from "../contacts.js";
 import type * as files from "../files.js";
 import type * as frames from "../frames.js";
 
@@ -20,6 +22,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   campaigns: typeof campaigns;
+  contactActions: typeof contactActions;
+  contacts: typeof contacts;
   files: typeof files;
   frames: typeof frames;
 }>;

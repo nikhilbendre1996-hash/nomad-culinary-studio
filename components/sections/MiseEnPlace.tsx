@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 
 const stations = [
@@ -43,6 +43,7 @@ export default function MiseEnPlace() {
   const boardRef = useRef<HTMLDivElement>(null);
   const modulesRef = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useLayoutEffect(() => {
     if (!sectionRef.current) return;
@@ -78,6 +79,33 @@ export default function MiseEnPlace() {
     };
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play().catch((err) => {
+              console.warn("Video play failed or interrupted:", err);
+            });
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <section ref={sectionRef} className="mise-root">
       <div className="mise-shell">
@@ -90,20 +118,17 @@ export default function MiseEnPlace() {
           </div>
 
           <div className="mise-intro-side">
-            <p className="mise-copy">
-              Nomad builds culinary storytelling the way a serious kitchen
-              builds service: measured, prepped, and ready before the heat
-              arrives.
-            </p>
-
-            <div className="mise-intro-rule" aria-hidden="true">
-              <span />
+            <div className="mise-video-container">
+              <video
+                ref={videoRef}
+                src="/videos/horizontal-video.webm"
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="mise-video"
+              />
             </div>
-
-            <p className="mise-intro-caption">
-              A prep board, not a brochure. Hover or tap each station to see how
-              the work sharpens before launch.
-            </p>
           </div>
         </div>
 
@@ -230,7 +255,7 @@ export default function MiseEnPlace() {
 
         .mise-intro {
           display: grid;
-          grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.8fr);
+          grid-template-columns: minmax(0, 1fr) minmax(360px, 1.2fr);
           gap: clamp(24px, 4vw, 72px);
           align-items: end;
           margin-bottom: clamp(40px, 5vw, 64px);
@@ -267,38 +292,22 @@ export default function MiseEnPlace() {
           letter-spacing: -0.06em;
         }
 
-        .mise-copy {
-          margin: 0;
-          max-width: 30ch;
-          font-family: "Rethink Sans", sans-serif;
-          font-size: clamp(1rem, 1.15vw, 1.12rem);
-          line-height: 1.5;
-          color: rgba(18, 17, 17, 0.68);
-        }
-
-        .mise-intro-rule {
-          height: 1px;
-          background: rgba(18, 17, 17, 0.14);
+        .mise-video-container {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 9;
           overflow: hidden;
+          border: 1px solid rgba(18, 17, 17, 0.12);
+          box-shadow: 0 8px 24px rgba(18, 17, 17, 0.08);
+          border-radius: 0px;
         }
 
-        .mise-intro-rule span {
+        .mise-video {
           display: block;
-          width: min(160px, 45%);
+          width: 100%;
           height: 100%;
-          background: linear-gradient(90deg, #991b1f, rgba(153, 27, 31, 0.08));
-        }
-
-        .mise-intro-caption {
-          margin: 0;
-          max-width: 28ch;
-          font-family: "Rethink Sans", sans-serif;
-          font-size: 0.8rem;
-          font-weight: 700;
-          letter-spacing: 0.12em;
-          line-height: 1.5;
-          text-transform: uppercase;
-          color: rgba(18, 17, 17, 0.5);
+          object-fit: cover;
+          pointer-events: none;
         }
 
         .mise-board {
