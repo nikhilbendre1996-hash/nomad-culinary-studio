@@ -3,6 +3,7 @@
 import Navbar from "@/components/layout/Navbar";
 import MobileNavbar from "@/components/layout/MobileNavbar";
 import Footer from "@/components/sections/Footer";
+import MobileFooter from "@/components/sections/MobileFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
 export default function AboutPage() {
@@ -30,7 +31,7 @@ export default function AboutPage() {
         </div>
 
         {/* --- Hero Section --- */}
-        <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-6 md:px-12 pt-32 pb-20 border-b border-neutral-900">
+        <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-6 md:px-12 pt-32 pb-20">
           <div className="w-full max-w-5xl mx-auto text-center space-y-4">
             <span className="text-neutral-500 font-mono text-xs uppercase tracking-[0.25em] block mb-6 animate-pulse">
               [ Nomad Culinary Studio — About ]
@@ -45,7 +46,7 @@ export default function AboutPage() {
         </section>
 
         {/* --- Founder Bio Section --- */}
-        <section className="relative px-6 md:px-12 py-24 md:py-36 border-b border-neutral-900">
+        <section className="relative px-6 md:px-12 py-24 md:py-36">
           <div className="w-full max-w-3xl mx-auto space-y-10">
             <div className="text-neutral-500 font-mono text-sm tracking-[0.2em] uppercase">
               01 // The Origin
@@ -55,20 +56,17 @@ export default function AboutPage() {
             </h2>
             <div className="text-neutral-400 font-light text-lg md:text-xl leading-relaxed space-y-6">
               <p>
-                The food industry was telling its stories badly. Most content felt rushed, generic, and made by people who had clearly never cooked a meal in their lives.
-              </p>
-              <p className="text-white font-medium pl-6 border-l-2 border-white/40 italic" style={{ fontFamily: "'DM Serif Display', serif" }}>
-                &ldquo;So he did what any chef would do: he fixed the recipe.&rdquo;
+                The food industry was telling its stories badly. Most content felt rushed, generic, and made by people who had clearly never cooked a meal in their lives. So he did what any chef would do: he fixed the recipe.
               </p>
               <p>
-                In 2022, he founded Nomad Culinary Studio with one clear goal — give new and growing F&B brands the kind of content that actually does justice to what they have built.
+                In 2022, he founded Nomad Culinary Studio with one clear goal &mdash; give new and growing F&B brands the kind of content that actually does justice to what they have built.
               </p>
             </div>
           </div>
         </section>
 
         {/* --- The Team Section --- */}
-        <section className="relative px-6 md:px-12 py-24 md:py-36 border-b border-neutral-900">
+        <section className="relative px-6 md:px-12 py-24 md:py-36">
           <div className="w-full max-w-3xl mx-auto space-y-10">
             <div className="text-neutral-500 font-mono text-sm tracking-[0.2em] uppercase">
               02 // The Team
@@ -113,7 +111,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      {isMobile ? <MobileFooter /> : <Footer />}
     </>
   );
 }

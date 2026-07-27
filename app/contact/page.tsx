@@ -3,6 +3,7 @@
 import Navbar from "@/components/layout/Navbar";
 import MobileNavbar from "@/components/layout/MobileNavbar";
 import Footer from "@/components/sections/Footer";
+import MobileFooter from "@/components/sections/MobileFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useState } from "react";
 import { useAction } from "convex/react";
@@ -91,8 +92,8 @@ export default function ContactPage() {
               <div className="space-y-6 pt-6 border-t border-neutral-900 font-mono text-xs text-neutral-400 leading-relaxed">
                 <div>
                   <div className="text-neutral-600 mb-1">{"// GENERAL INQUIRIES"}</div>
-                  <a href="mailto:hello@nomadculinary.studio" className="text-neutral-300 hover:text-white transition">
-                    hello@nomadculinary.studio
+                  <a href="mailto:marketingncs@gmail.com" className="text-neutral-300 hover:text-white transition">
+                    marketingncs@gmail.com
                   </a>
                 </div>
                 <div>
@@ -202,7 +203,7 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      {isMobile ? <MobileFooter /> : <Footer />}
     </>
   );
 }

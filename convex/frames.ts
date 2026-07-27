@@ -61,3 +61,20 @@ export const remove = mutation({
     }
   },
 });
+
+export const reorder = mutation({
+  args: {
+    campaignId: v.id("campaigns"),
+    orderedIds: v.array(v.id("frames")),
+  },
+  handler: async (ctx, args) => {
+    for (let i = 0; i < args.orderedIds.length; i++) {
+      const id = args.orderedIds[i];
+      const frame = await ctx.db.get(id);
+      if (frame && frame.campaignId === args.campaignId) {
+        await ctx.db.patch(id, { order: i + 1 });
+      }
+    }
+  },
+});
+

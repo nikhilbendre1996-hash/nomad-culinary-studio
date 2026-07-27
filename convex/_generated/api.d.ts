@@ -13,6 +13,7 @@ import type * as contactActions from "../contactActions.js";
 import type * as contacts from "../contacts.js";
 import type * as files from "../files.js";
 import type * as frames from "../frames.js";
+import type * as showcase from "../showcase.js";
 
 import type {
   ApiFromModules,
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   contacts: typeof contacts;
   files: typeof files;
   frames: typeof frames;
+  showcase: typeof showcase;
 }>;
 
 /**

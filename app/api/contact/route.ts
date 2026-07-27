@@ -9,7 +9,7 @@ type ContactPayload = {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CONTACT_TO_EMAIL = "contact@nomadculinarystudio.com";
+const CONTACT_TO_EMAIL = "marketingncs@gmail.com";
 
 export async function POST(request: Request) {
   try {

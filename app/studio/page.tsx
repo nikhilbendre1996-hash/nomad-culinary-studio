@@ -2,6 +2,8 @@
 
 import Navbar from "@/components/layout/Navbar";
 import MobileNavbar from "@/components/layout/MobileNavbar";
+import Footer from "@/components/sections/Footer";
+import MobileFooter from "@/components/sections/MobileFooter";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -113,9 +115,20 @@ export default function StudioPage() {
       scrub: true,
     });
 
-    // Word reveal animation for philosophy section
+    // Word reveal and image focus-pull animation for philosophy section
     const revealWords = gsap.utils.toArray(".reveal-word");
-    gsap.fromTo(revealWords, 
+    const philosophyTimeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".philosophy-section",
+        start: "top top",
+        end: "+=150%",
+        scrub: true,
+        pin: true,
+        anticipatePin: 1
+      }
+    });
+
+    philosophyTimeline.fromTo(revealWords, 
       { 
         opacity: 0, 
         filter: "blur(15px)",
@@ -126,16 +139,25 @@ export default function StudioPage() {
         filter: "blur(0px)",
         y: 0,
         stagger: 0.3,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".philosophy-section",
-          start: "top top",
-          end: "+=150%",
-          scrub: true,
-          pin: true,
-          anticipatePin: 1
-        }
+        ease: "power2.out"
       }
+    );
+
+    // Focus-pull reveal for the image, synchronized with the text reveal duration
+    philosophyTimeline.fromTo(".philosophy-image",
+      {
+        filter: "blur(30px) grayscale(100%)",
+        opacity: 0,
+        scale: 0.95
+      },
+      {
+        filter: "blur(0px) grayscale(0%)",
+        opacity: 1,
+        scale: 1,
+        duration: 9, // Match the approximate total stagger duration of the words
+        ease: "power1.out"
+      },
+      "<"
     );
 
     // Minimal fade-up wow factor for service items
@@ -181,19 +203,6 @@ export default function StudioPage() {
               )`,
             }}
           />
-          <div
-            className="absolute inset-0"
-            style={{
-              opacity: 0.34,
-              background: `repeating-linear-gradient(
-                180deg,
-                rgba(245, 236, 227, 0.1) 0,
-                rgba(245, 236, 227, 0.1) 1px,
-                transparent 1px,
-                transparent 208px
-              )`,
-            }}
-          />
         </div>
 
         {/* Sticky container wrapping the parallax background and content */}
@@ -228,13 +237,28 @@ export default function StudioPage() {
               
               {/* Top Left Area */}
               <div className="flex justify-start w-full mt-10 md:mt-20">
-                <div className="w-[75vw] md:w-[28vw] lg:w-[24vw] aspect-[4/5] relative shadow-[0_0_40px_rgba(0,0,0,0.5)]">
-                  <Image
-                    src="/images/s3/optimized/atom-eats.webp"
-                    alt="Atom Eats Campaign"
-                    fill
-                    className="object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
-                  />
+                <div className="flex flex-col md:flex-row items-end gap-8 md:gap-12 w-full md:w-auto">
+                  
+                  {/* Image on the left */}
+                  <div className="w-[75vw] md:w-[28vw] lg:w-[24vw] aspect-[4/5] relative flex-shrink-0 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+                    <Image
+                      src="/images/s3/optimized/atom-eats.webp"
+                      alt="Atom Eats Campaign"
+                      fill
+                      className="object-cover filter grayscale hover:grayscale-0 transition-all duration-700"
+                    />
+                  </div>
+
+                  {/* Text Block to the right of the image on the left */}
+                  <div className="text-left pb-4 md:pb-6 max-w-[16rem] md:max-w-xs xl:max-w-[18rem]">
+                    <p className="text-sm md:text-base text-neutral-300 font-light leading-relaxed">
+                      <span className="text-white font-medium block mb-2 text-lg">Visual authority for ambitious F&B brands.</span>
+                      Every frame is engineered to elevate your culinary identity, 
+                      turning casual viewers into loyal customers through intentional, 
+                      high-production design.
+                    </p>
+                  </div>
+
                 </div>
               </div>
 
@@ -274,8 +298,8 @@ export default function StudioPage() {
 
         {/* --- Philosophy / Narrative Section (Pinned Reveal) --- */}
         <section className="philosophy-section relative z-20 bg-[#0a0a0a] w-full h-screen flex items-center px-6 md:px-12">
-          <div className="w-full max-w-7xl mx-auto">
-            <div className="w-full md:w-[60%] lg:w-[50%]">
+          <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12 md:gap-20">
+            <div className="w-full md:w-[55%]">
               <h2 className="text-2xl md:text-4xl lg:text-[2.8vw] font-light leading-[1.2] tracking-tight text-neutral-200">
                 {"We engineer food storytelling with the same rigor as a Michelin kitchen — structured, intentional, and uncompromising. For ambitious F&B brands, we don’t just create content; we build visual authority.".split(" ").map((word, i) => (
                   <span key={i} className="reveal-word inline-block mr-[0.25em] mb-[0.1em]">
@@ -283,6 +307,16 @@ export default function StudioPage() {
                   </span>
                 ))}
               </h2>
+            </div>
+            
+            {/* Focus-pull image revealed on scroll */}
+            <div className="hidden md:block w-full md:w-[38%] aspect-[4/5] relative shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden">
+              <Image
+                src="/images/s3/optimized/02.webp"
+                alt="Studio culinary narrative"
+                fill
+                className="object-cover philosophy-image filter grayscale"
+              />
             </div>
           </div>
         </section>
@@ -408,6 +442,7 @@ export default function StudioPage() {
           </div>
         </section>
       </main>
+      {isMobile ? <MobileFooter /> : <Footer />}
     </>
   );
 }

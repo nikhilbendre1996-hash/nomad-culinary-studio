@@ -2,24 +2,45 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 
 const socialLinks = [
-  { href: "https://instagram.com", label: "Instagram" },
-  { href: "https://linkedin.com", label: "LinkedIn" },
+  { href: "https://www.instagram.com/nomadculinarystudio/?hl=en", label: "Instagram" },
+  { href: "https://www.linkedin.com/company/nomad-culinary-studio/", label: "LinkedIn" },
+  { href: "https://in.pinterest.com/NomadCulinaryStudio/?actingBusinessId=1088393572354582502", label: "Pintrest" },
+  { href: "https://www.instagram.com/chefnikhilb/", label: "Founder" },
 ];
 
 export default function Footer() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const lenis = useLenis();
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isHome) {
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo("#contact", {
+          offset: 0,
+          duration: 1.5,
+        });
+      } else {
+        const contactEl = document.getElementById("contact");
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+  };
 
   const primaryLinks = [
     [
-      { href: "/#home", label: "Home" },
+      { href: "/studio", label: "Studio" },
       { href: "/showcase", label: "Showcase" },
     ],
     [
       { href: "/about", label: "About" },
-      { href: isHome ? "/#contact" : "/contact", label: "Contact" },
+      { href: "/contact", label: "Contact" },
     ],
   ];
 
@@ -38,7 +59,13 @@ export default function Footer() {
             </h2>
           </div>
 
-          <Link href={isHome ? "/#contact" : "/contact"} className="footer-contact-link" data-cursor="open" data-cursor-text="Let's Talk">
+          <Link
+            href={isHome ? "/#contact" : "/contact"}
+            onClick={handleContactClick}
+            className="footer-contact-link"
+            data-cursor="open"
+            data-cursor-text="Let's Talk"
+          >
             <span className="footer-contact-copy">Get in touch</span>
             <span className="footer-contact-arrow" aria-hidden="true">
               →
@@ -261,7 +288,14 @@ export default function Footer() {
         }
 
         .footer-nav-social {
-          align-items: flex-start;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: clamp(12px, 1.5vw, 18px) clamp(20px, 3vw, 36px);
+          align-items: start;
+        }
+
+        .footer-nav-social .footer-nav-link {
+          font-size: clamp(1.4rem, 2.2vw, 2.3rem);
         }
 
         .footer-nav-link {
@@ -444,6 +478,15 @@ export default function Footer() {
 
           .footer-nav-link {
             font-size: clamp(1.9rem, 10vw, 3rem);
+          }
+
+          .footer-nav-social {
+            grid-template-columns: 1fr;
+            gap: 16px;
+          }
+
+          .footer-nav-social .footer-nav-link {
+            font-size: clamp(1.4rem, 6.5vw, 2.1rem);
           }
 
           .footer-signature-wrap {

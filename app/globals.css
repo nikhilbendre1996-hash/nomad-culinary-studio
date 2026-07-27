@@ -7,17 +7,17 @@ body {
   font-family: "Rethink Sans", sans-serif;
 }
 
-/* Custom magnetic cursor — hide native cursor on pointer devices */
+/* Custom magnetic cursor — hide native cursor on pointer devices (except in admin mode) */
 @media (pointer: fine) {
-  body,
-  a,
-  button,
-  [role="button"],
-  [data-cursor],
-  input,
-  textarea,
-  select,
-  label {
+  body:not(.admin-mode),
+  body:not(.admin-mode) a,
+  body:not(.admin-mode) button,
+  body:not(.admin-mode) [role="button"],
+  body:not(.admin-mode) [data-cursor],
+  body:not(.admin-mode) input,
+  body:not(.admin-mode) textarea,
+  body:not(.admin-mode) select,
+  body:not(.admin-mode) label {
     cursor: none !important;
   }
 }

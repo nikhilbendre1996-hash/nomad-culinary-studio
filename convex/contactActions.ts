@@ -30,7 +30,7 @@ export const sendContactEmail = action({
       const resend = new Resend(apiKey);
       const { data, error } = await resend.emails.send({
         from: "Nomad Culinary Studio <onboarding@resend.dev>",
-        to: ["nikhilbendre1996@gmail.com"], // Set target email as specified
+        to: ["marketingncs@gmail.com"], // Set target email as specified
         subject: `New Contact Submission from ${args.name}`,
         replyTo: args.email,
         html: `

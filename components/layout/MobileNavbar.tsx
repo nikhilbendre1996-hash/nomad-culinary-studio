@@ -3,12 +3,9 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import TransitionLink from "./TransitionLink";
-import { usePathname } from "next/navigation";
 
 export default function MobileNavbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
 
   // Prevent scroll when menu is open
   useEffect(() => {
@@ -23,10 +20,10 @@ export default function MobileNavbar() {
   }, [isOpen]);
 
   const navLinks = [
-    { href: isHome ? "/#home" : "/", label: "Studio", num: "01" },
+    { href: "/studio", label: "Studio", num: "01" },
     { href: "/showcase", label: "Showcase", num: "02" },
     { href: "/about", label: "About", num: "03" },
-    { href: isHome ? "/#contact" : "/contact", label: "Contact", num: "04" },
+    { href: "/contact", label: "Contact", num: "04" },
   ];
 
   const handleLinkClick = () => {

@@ -186,7 +186,7 @@ export default function MobileHero() {
             preload="metadata"
             className="w-full h-full object-cover"
           >
-            <source src="/videos/hero videos/salted_caramel_teaser.mp4" type="video/mp4" />
+            <source src="/videos/hero videos/cc_reel_compressed.mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -212,7 +212,7 @@ export default function MobileHero() {
               preload="metadata"
               className="w-full h-full object-cover"
             >
-              <source src="/videos/hero videos/cc_reel_compressed.mp4" type="video/mp4" />
+              <source src="/videos/hero videos/salted_caramel_teaser.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

@@ -22,4 +22,16 @@ export default defineSchema({
     message: v.string(),
     createdAt: v.number(),
   }),
+  showcaseServices: defineTable({
+    name: v.string(),
+    note: v.string(),
+    order: v.number(),
+  }).index("by_order", ["order"]),
+  showcaseItems: defineTable({
+    title: v.string(),
+    serviceId: v.id("showcaseServices"),
+    note: v.string(),
+    imageId: v.id("_storage"),
+    order: v.number(),
+  }).index("by_serviceId", ["serviceId"]),
 });

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import Link from "next/link";
+import TransitionLink from "@/components/layout/TransitionLink";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -359,36 +359,36 @@ export default function Hero() {
           className="w-full flex items-center justify-between px-6 py-6 md:px-10 md:py-6 text-black text-sm md:text-base font-semibold tracking-tight relative z-20"
         >
           <div className="flex flex-1 items-center gap-6 md:gap-10">
-            <Link
-              href="/#home"
+            <TransitionLink
+              href="/studio"
               className="hover:text-red-600 transition-colors"
             >
               Studio
-            </Link>
-            <Link
+            </TransitionLink>
+            <TransitionLink
               href="/showcase"
               className="hover:text-red-600 transition-colors"
             >
               Showcase
-            </Link>
+            </TransitionLink>
           </div>
 
           {/* Center invisible spacer matching wordmark width */}
           <div className="relative flex-shrink-0 w-[110px] h-[34px] md:w-[140px] md:h-[44px] pointer-events-none opacity-0"></div>
 
           <div className="flex flex-1 items-center justify-end gap-6 md:gap-10">
-            <Link
-              href="/#contact"
+            <TransitionLink
+              href="/contact"
               className="hover:text-red-600 transition-colors"
             >
               Contact
-            </Link>
-            <Link
+            </TransitionLink>
+            <TransitionLink
               href="/about"
               className="hover:text-red-600 transition-colors"
             >
               About
-            </Link>
+            </TransitionLink>
           </div>
         </nav>
 

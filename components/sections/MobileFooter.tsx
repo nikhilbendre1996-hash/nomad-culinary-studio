@@ -2,24 +2,45 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 
 const socialLinks = [
   { href: "https://instagram.com", label: "Instagram" },
-  { href: "https://linkedin.com", label: "LinkedIn" },
+  { href: "https://www.linkedin.com/company/nomad-culinary-studio/", label: "LinkedIn" },
+  { href: "https://in.pinterest.com/NomadCulinaryStudio/?actingBusinessId=1088393572354582502", label: "Pintrest" },
+  { href: "https://www.instagram.com/chefnikhilb/", label: "Founder" },
 ];
 
 export default function MobileFooter() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const lenis = useLenis();
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isHome) {
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo("#contact", {
+          offset: 0,
+          duration: 1.5,
+        });
+      } else {
+        const contactEl = document.getElementById("contact");
+        if (contactEl) {
+          contactEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+  };
 
   const primaryLinks = [
     [
-      { href: "/#home", label: "Home" },
+      { href: "/studio", label: "Studio" },
       { href: "/showcase", label: "Showcase" },
     ],
     [
       { href: "/about", label: "About" },
-      { href: isHome ? "/#contact" : "/contact", label: "Contact" },
+      { href: "/contact", label: "Contact" },
     ],
   ];
 
@@ -37,7 +58,11 @@ export default function MobileFooter() {
             </h2>
           </div>
 
-          <Link href={isHome ? "/#contact" : "/contact"} className="mobile-footer-contact-link">
+          <Link
+            href={isHome ? "/#contact" : "/contact"}
+            onClick={handleContactClick}
+            className="mobile-footer-contact-link"
+          >
             <span>Get in touch</span>
             <span className="contact-arrow">→</span>
             <span className="contact-underline" />
@@ -212,6 +237,7 @@ export default function MobileFooter() {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           gap: 16px;
+          justify-items: center;
         }
 
         .mobile-footer-nav-link {
@@ -223,13 +249,16 @@ export default function MobileFooter() {
           letter-spacing: -0.04em;
           line-height: 1;
           -webkit-tap-highlight-color: transparent;
+          text-align: center;
         }
 
         .mobile-footer-social-row {
-          display: flex;
-          gap: 20px;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
           border-top: 1px solid rgba(242, 238, 231, 0.08);
           padding-top: 18px;
+          justify-items: center;
         }
 
         .mobile-footer-social-link {
@@ -239,14 +268,16 @@ export default function MobileFooter() {
           color: rgba(242, 238, 231, 0.65);
           text-decoration: none;
           font-family: "Rethink Sans", sans-serif;
-          font-size: 0.95rem;
+          font-size: 1.3rem;
           font-weight: 600;
           -webkit-tap-highlight-color: transparent;
+          text-align: center;
         }
 
         .social-arrow {
-          font-size: 0.65rem;
+          font-size: 0.8rem;
           opacity: 0.6;
+          margin-top: 0.1em;
         }
 
         .mobile-footer-signature-wrap {
