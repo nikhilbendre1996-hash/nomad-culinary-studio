@@ -7,7 +7,7 @@ import { useLenis } from "lenis/react";
 const socialLinks = [
   { href: "https://instagram.com", label: "Instagram" },
   { href: "https://www.linkedin.com/company/nomad-culinary-studio/", label: "LinkedIn" },
-  { href: "https://in.pinterest.com/NomadCulinaryStudio/?actingBusinessId=1088393572354582502", label: "Pintrest" },
+  { href: "https://in.pinterest.com/NomadCulinaryStudio/?actingBusinessId=1088393572354582502", label: "Pinterest" },
   { href: "https://www.instagram.com/chefnikhilb/", label: "Founder" },
 ];
 
